@@ -1,0 +1,81 @@
+.phase-tracker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.phase-tracker__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  opacity: 0.6;
+  transition:
+    opacity var(--transition-base),
+    border-color var(--transition-base),
+    background var(--transition-base);
+}
+
+.phase-tracker__item--done {
+  opacity: 0.85;
+}
+
+.phase-tracker__item--current {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.phase-tracker__number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.phase-tracker__item--done .phase-tracker__number {
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.phase-tracker__item--current .phase-tracker__number {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.phase-tracker__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.phase-tracker__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.phase-tracker__hint {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--text-faint);
+}
+
+@media (max-width: 720px) {
+  .phase-tracker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

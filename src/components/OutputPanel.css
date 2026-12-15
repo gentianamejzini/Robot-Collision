@@ -1,0 +1,137 @@
+.output__empty {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.output__pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.output__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat--success {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+}
+
+.stat--success .stat__value {
+  color: var(--success);
+}
+
+.stat--danger {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+}
+
+.stat--danger .stat__value {
+  color: var(--danger);
+}
+
+.output__survivors {
+  margin-top: var(--space-4);
+}
+
+.output__subtitle {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.output__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.output__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--success-border);
+  background: var(--success-soft);
+  font-size: 0.85rem;
+}
+
+.output__robot {
+  font-weight: 700;
+}
+
+.output__arrow {
+  color: var(--success);
+}
+
+.output__health {
+  font-family: var(--font-mono);
+}
+
+.output__result {
+  margin-top: var(--space-4);
+}
+
+.output__code {
+  display: block;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-border);
+  background: var(--surface-sunken);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+
+@media (max-width: 520px) {
+  .output__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .stat__value {
+    font-size: 1.25rem;
+  }
+}

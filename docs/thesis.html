@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>Punim Diplome - Gentiana Mejzini</title>
+<style>
+@page { size: 21cm 29.7cm; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; text-align: justify; }
+h1 { font-family: "Times New Roman", serif; font-size: 18pt; font-weight: bold; page-break-after: avoid; }
+h2 { font-family: "Times New Roman", serif; font-size: 15pt; font-weight: bold; page-break-after: avoid; }
+h3 { font-family: "Times New Roman", serif; font-size: 13pt; font-weight: bold; page-break-after: avoid; }
+h5 { font-family: "Times New Roman", serif; font-size: 14pt; font-weight: bold; text-align: center; }
+p { margin: 0 0 10pt 0; }
+pre { font-family: "Consolas", monospace; font-size: 9.5pt; line-height: 1.25; background: #F4F4F4;
+      border: 1pt solid #D0D0D0; padding: 8pt; margin: 6pt 0 10pt 0; text-align: left;
+      white-space: pre-wrap; page-break-inside: avoid; }
+.code { font-family: "Consolas", monospace; font-size: 10pt; }
+.caption { font-size: 10pt; font-style: italic; text-align: center; margin: 2pt 0 12pt 0; }
+.placeholder { font-size: 10pt; font-style: italic; color: #666666; text-align: center;
+               border: 1pt dashed #BBBBBB; padding: 10pt; margin: 4pt 0 12pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt 0; font-size: 10.5pt; }
+th { border: 0.75pt solid #808080; background: #EDEDED; padding: 4pt 6pt; text-align: left; font-weight: bold; }
+td { border: 0.75pt solid #808080; padding: 4pt 6pt; text-align: left; }
+li { margin-bottom: 4pt; }
+</style>
+</head>
+<body>
+<h5>PUNIM DIPLOME</h5>
+<p>Niveli i studimeve: Bachelor</p>
+<h1>Tema: Zhvillimi i një Vegle në Ueb për Zgjidhjen dhe Vizualizimin Interaktiv të Problemit të Përplasjes së Robotëve në një Hapësirë Një-Dimensionale</h1>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Mentor-i/ja:</p>
+<p>_______________________</p>
+<p>Kandidat-i/ja:</p>
+<p>Gentiana Mejzini</p>
+<p>&nbsp;</p>
+<p>Prishtinë, Shtator 2026</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Abstrakt</h1>
+<p>Ky punim trajton problemin e simulimit të përplasjeve mes robotëve që lëvizin njëkohësisht përgjatë një vije të drejtë, një model i thjeshtuar por domethënës që përdoret gjerësisht për të ilustruar zgjidhjen e problemeve me strukturën e të dhënave stek. Qëllimi kryesor është të analizohet mënyra se si një sekuencë ndërveprimesh lokale mes objekteve fqinje mund të zgjidhet në një kalim të vetëm dhe si kombinimi i renditjes paraprake me disiplinën LIFO e redukton problemin nga një kompleksitet kuadratik në një kompleksitet log-linear. Punimi fokusohet në identifikimin e konfiguracionit të vetëm që prodhon përplasje, në zgjidhjen e zinxhirëve të njëpasnjëshëm të përplasjeve dhe në rindërtimin e rezultatit sipas renditjes origjinale të hyrjes. Procesi zhvillohet përmes një simulimi hap pas hapi, ku gjendja e stekut dhe e secilit robot regjistrohet në çdo tranzicion, duke mundësuar rikthimin dhe rishikimin e lirë të ekzekutimit. Vizualizimi i procesit ndihmon në kuptimin e ndërveprimit mes renditjes, stekut dhe vendimeve që merren në secilën përplasje.</p>
+<p>Kontributi kryesor teknik i punimit qëndron në arkitekturën ku animimi gjenerohet nga vetë algoritmi dhe jo nga një skript pamor i pavarur. Algoritmi ekzekutohet një herë dhe regjistron një varg fotografish të pandryshueshme të gjendjes së tij, ndërsa ndërfaqja grafike vetëm i vizaton këto fotografi. Kjo qasje garanton që ajo që sheh përdoruesi është gjithmonë gjendja reale e ekzekutimit dhe eliminon rrezikun e mospërputhjes mes shpjegimit dhe llogaritjes. Modeli i studiuar lidhet ngushtë me një familje të tërë problemesh ku ndërveprimet janë lokale dhe zgjidhen me stek, si analiza e shprehjeve të balancuara, gjetja e elementit të radhës më të madh apo llogaritja e sipërfaqes maksimale në histogram, çka dëshmon universalitetin e qasjes dhe rëndësinë e saj për mësimdhënien e strukturave të të dhënave.</p>
+<p><b>Fjalë kyçe:</b> algoritëm, stek, LIFO, vizualizim algoritmik, React, kompleksitet asimptotik, teknologji edukative.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Abstract</h1>
+<p>This thesis addresses the problem of simulating collisions between robots moving simultaneously along a straight line, a simplified yet meaningful model widely used to illustrate problem solving with the stack data structure. The primary objective is to analyse how a sequence of local interactions between neighbouring objects can be resolved in a single pass, and how combining an initial sort with LIFO discipline reduces the problem from quadratic to log-linear complexity. The work focuses on identifying the single configuration that produces a collision, resolving consecutive chains of collisions, and reconstructing the result according to the original input order. The process unfolds through a step-by-step simulation in which the state of the stack and of every robot is recorded at each transition, allowing the execution to be freely replayed and reviewed. The visualisation of the process supports the understanding of the interaction between sorting, the stack, and the decisions taken at each collision.</p>
+<p>The main technical contribution lies in an architecture where the animation is generated by the algorithm itself rather than by an independent visual script. The algorithm runs once and records a sequence of immutable snapshots of its state, while the graphical interface merely renders those snapshots. This approach guarantees that what the user sees is always the real state of the execution and eliminates any risk of divergence between the explanation and the computation. The studied model is closely related to an entire family of problems in which interactions are local and resolved with a stack, such as balanced expression analysis, next greater element, or largest rectangle in a histogram, which demonstrates the universality of the approach and its relevance for teaching data structures.</p>
+<p><b>Keywords:</b> algorithm, stack, LIFO, algorithm visualisation, React, asymptotic complexity, educational technology.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Falënderimet</h1>
+<p>Para çdo falënderimi, shpreh mirënjohjen e sinqertë për shëndetin, vullnetin dhe mundësitë që më janë dhënë për të përballuar sfidat e rrugëtimit akademik dhe për të arritur këtë pikë.</p>
+<p>Dua të filloj me falënderimet për familjen time, që gjithmonë më ka përkrahur dhe më ka inkurajuar në këtë rrugëtim të arsimit. Faleminderit për dashurinë dhe mbështetjen tuaj të pafundme që kanë qenë burim frymëzimi për mua.</p>
+<p>Një falënderim i veçantë i takon mentorit tim, për udhëzimet e vlefshme dhe mbështetjen e vazhdueshme gjatë përgatitjes së këtij punimi. Këshillat profesionale dhe sqarimet në çdo paqartësi apo sfidë kanë luajtur një rol thelbësor në zhvillimin dhe finalizimin e këtij studimi.</p>
+<p>Gjithashtu, shpreh mirënjohjen time të sinqertë për të gjithë profesorët e Fakultetit të Inxhinierisë Elektrike dhe Kompjuterike, të cilët me përkushtimin, dijen dhe punën e tyre kanë kontribuar ndjeshëm në formimin tim akademik dhe profesional përgjatë viteve të studimit.</p>
+<p>Në fund, falënderoj shoqet, shokët dhe kolegët e mi për mbështetjen, bashkëpunimin dhe momentet e bukura që kemi ndarë së bashku. Prania e tyre e ka bërë këtë rrugëtim më të lehtë dhe më domethënës.</p>
+<p>Me mirënjohje të thellë për të gjithë ju që keni qenë pjesë e këtij rrugëtimi, e mbyll këtë kapitull me shpresën dhe dëshirën që suksesi ynë të vazhdojë edhe në hapat e ardhshëm të jetës.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Deklaratë</h1>
+<p><b>Deklaratë mbi origjinalitetin</b></p>
+<p>Deklaroj se ky 'Punim Diplome' është punim i im origjinal dhe nuk është prezantuar për vlerësim asnjëherë më parë para ndonjë institucioni tjetër.</p>
+<p>E gjithë literatura e përdorur dhe burimet tjera të shfrytëzuara gjatë punimit, janë të listuara në referenca dhe plotësisht të cituara.</p>
+<p>Unë jam plotësisht i/e vetëdijshëm/e që plagjiatura rezulton automatikisht me notë negative dhe masa disiplinore që mund të shpien deri te revokimi i titullit dhe marrja e së drejtës për të qenë student/e në Universitetin e Prishtinës.</p>
+<p>Inteligjenca artificiale (IA) është përdorur në përgatitjen e punimit të diplomës:</p>
+<p>☐ Jo</p>
+<p>☐ Po</p>
+<p>Deklaroj se në përgatitjen e punimit inteligjenca artificiale është përdorur si më poshtë:</p>
+<p>☐ Aplikacioni: [_______________]</p>
+<p class=placeholder><i>[Plotësohet nga kandidatja: pjesët e aplikacionit ku është përdorur IA dhe seksionet përkatëse.]</i></p>
+<p>☐ Punim: [_______________]</p>
+<p class=placeholder><i>[Plotësohet nga kandidatja: p.sh. për korrigjimin e gramatikës dhe përmirësimin e stilit të të shkruarit.]</i></p>
+<p>&nbsp;</p>
+<p>Autorja: Gentiana Mejzini</p>
+<p>FIEK, Prishtinë, ___/___/2026</p>
+<p>Nënshkrimi: _______________________</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Përmbajtja:</h1>
+<table>
+<tr><th>Kapitulli</th><th>Faqja</th></tr>
+<tr><td>Abstrakt</td><td>2</td></tr>
+<tr><td>Abstract</td><td>3</td></tr>
+<tr><td>Falënderimet</td><td>4</td></tr>
+<tr><td>Deklaratë</td><td>5</td></tr>
+<tr><td>Lista e shkurtesave</td><td>7</td></tr>
+<tr><td>Lista e figurave</td><td>7</td></tr>
+<tr><td>Lista e tabelave</td><td>8</td></tr>
+<tr><td>Lista e pjesëve të kodit</td><td>8</td></tr>
+<tr><td><b>1. Hyrje</b></td><td>9</td></tr>
+<tr><td>1.1. Hyrje e përgjithshme</td><td>9</td></tr>
+<tr><td>1.2. Motivimi</td><td>9</td></tr>
+<tr><td>1.3. Përshkrimi i problemit</td><td>10</td></tr>
+<tr><td>1.4. Organizimi i punimit</td><td>11</td></tr>
+<tr><td><b>2. Konceptet themelore</b></td><td>12</td></tr>
+<tr><td>2.1. Definicioni i algoritmit</td><td>12</td></tr>
+<tr><td>2.2. Notacionet asimptotike</td><td>12</td></tr>
+<tr><td>2.3. Kompleksiteti i algoritmeve</td><td>13</td></tr>
+<tr><td>2.4. Struktura e të dhënave stek</td><td>14</td></tr>
+<tr><td><b>3. Teknologjitë e përdorura</b></td><td>15</td></tr>
+<tr><td>3.1. JavaScript dhe React</td><td>15</td></tr>
+<tr><td>3.2. Vite</td><td>16</td></tr>
+<tr><td>3.3. Mjediset dhe mjetet e zhvillimit</td><td>16</td></tr>
+<tr><td><b>4. Zhvillimi dhe vizualizimi i algoritmit</b></td><td>18</td></tr>
+<tr><td>4.1. Qasja e përgjithshme e algoritmit</td><td>18</td></tr>
+<tr><td>4.2. Implementimi i algoritmit</td><td>19</td></tr>
+<tr><td>4.2.1. Ndërtimi dhe renditja e robotëve</td><td>19</td></tr>
+<tr><td>4.2.2. Zgjidhja e përplasjeve me stek</td><td>20</td></tr>
+<tr><td>4.3. Gjenerimi i hapave të simulimit</td><td>22</td></tr>
+<tr><td>4.3.1. Struktura e një hapi</td><td>22</td></tr>
+<tr><td>4.3.2. Regjistrimi i gjendjes</td><td>23</td></tr>
+<tr><td>4.3.3. Animimi i lëvizjes drejt pikës së takimit</td><td>25</td></tr>
+<tr><td>4.4. Vizualizimi i algoritmit</td><td>26</td></tr>
+<tr><td>4.4.1. Vizualizimi i vijës dhe i robotëve</td><td>26</td></tr>
+<tr><td>4.4.2. Kontrollet e riprodhimit</td><td>28</td></tr>
+<tr><td>4.4.3. Validimi i hyrjeve</td><td>29</td></tr>
+<tr><td>4.5. Analiza e kompleksitetit</td><td>30</td></tr>
+<tr><td><b>5. Rezultatet e testimit</b></td><td>32</td></tr>
+<tr><td><b>6. Përfundimet</b></td><td>38</td></tr>
+<tr><td><b>7. Conclusions</b></td><td>39</td></tr>
+<tr><td>Referencat</td><td>40</td></tr>
+</table>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Lista e shkurtesave</h1>
+<table>
+<tr><th>Shkurtesa</th><th>Kuptimi</th></tr>
+<tr><td>API</td><td>Application Programming Interface</td></tr>
+<tr><td>CSS</td><td>Cascading Style Sheets</td></tr>
+<tr><td>DOM</td><td>Document Object Model</td></tr>
+<tr><td>FIFO</td><td>First In First Out</td></tr>
+<tr><td>HMR</td><td>Hot Module Replacement</td></tr>
+<tr><td>HTML</td><td>HyperText Markup Language</td></tr>
+<tr><td>JSX</td><td>JavaScript XML</td></tr>
+<tr><td>LIFO</td><td>Last In First Out</td></tr>
+<tr><td>SPA</td><td>Single Page Application</td></tr>
+<tr><td>UI</td><td>User Interface</td></tr>
+<tr><td>WCAG</td><td>Web Content Accessibility Guidelines</td></tr>
+</table>
+<h1>Lista e figurave</h1>
+<table>
+<tr><th>Figura</th><th>Faqja</th></tr>
+<tr><td>Figura 1. Konfigurimi i vetëm që prodhon përplasje mes dy robotëve</td><td>10</td></tr>
+<tr><td>Figura 2. Paraqitja grafike e notacionit Big-O [5]</td><td>12</td></tr>
+<tr><td>Figura 3. Krahasimi i funksioneve të rritjes O(n), O(n log n) dhe O(n²) [6]</td><td>13</td></tr>
+<tr><td>Figura 4. Parimi LIFO i strukturës stek [7]</td><td>14</td></tr>
+<tr><td>Figura 5. Flowchart-i i përgjithshëm i algoritmit</td><td>18</td></tr>
+<tr><td>Figura 6. Diagrami i rrjedhës së të dhënave nga hyrja te vizualizimi</td><td>22</td></tr>
+<tr><td>Figura 7. Ndërfaqja e hyrjeve nga përdoruesi</td><td>32</td></tr>
+<tr><td>Figura 8. Gjendja fillestare e simulimit me katër robotë</td><td>33</td></tr>
+<tr><td>Figura 9. Momenti i afrimit të dy robotëve para përplasjes</td><td>33</td></tr>
+<tr><td>Figura 10. Momenti i përplasjes dhe efekti vizual</td><td>34</td></tr>
+<tr><td>Figura 11. Rezultati përfundimtar dhe statistikat</td><td>34</td></tr>
+<tr><td>Figura 12. Dialogu shpjegues i hapave të algoritmit</td><td>35</td></tr>
+<tr><td>Figura 13. Rasti me shëndet të barabartë ku të dy robotët shkatërrohen</td><td>36</td></tr>
+<tr><td>Figura 14. Rasti kur asnjë robot nuk përplaset</td><td>36</td></tr>
+<tr><td>Figura 15. Paraqitja e ndërfaqes në pajisje mobile</td><td>37</td></tr>
+</table>
+<h1>Lista e tabelave</h1>
+<table>
+<tr><th>Tabela</th><th>Faqja</th></tr>
+<tr><td>Tabela 1. Rregullat e përplasjes mes dy robotëve</td><td>10</td></tr>
+<tr><td>Tabela 2. Llojet e hapave të gjeneruar nga simulimi</td><td>23</td></tr>
+<tr><td>Tabela 3. Rregullat e validimit të hyrjeve</td><td>29</td></tr>
+<tr><td>Tabela 4. Analiza e kompleksitetit sipas fazave</td><td>30</td></tr>
+<tr><td>Tabela 5. Rastet e testimit të algoritmit dhe rezultatet e pritura</td><td>32</td></tr>
+<tr><td>Tabela 6. Gjurmimi i plotë i ekzekutimit për shembullin e dytë</td><td>35</td></tr>
+<tr><td>Tabela 7. Metrikat e ndërtimit të aplikacionit</td><td>37</td></tr>
+</table>
+<h1>Lista e pjesëve të kodit</h1>
+<table>
+<tr><th>Kodi</th><th>Faqja</th></tr>
+<tr><td>Kodi 1 - Struktura e objektit që përfaqëson një robot</td><td>19</td></tr>
+<tr><td>Kodi 2 - Ndërtimi i objekteve dhe renditja sipas pozicionit</td><td>19</td></tr>
+<tr><td>Kodi 3 - Zgjidhja e përplasjeve me anë të stekut</td><td>20</td></tr>
+<tr><td>Kodi 4 - Rindërtimi i rezultatit sipas renditjes origjinale</td><td>21</td></tr>
+<tr><td>Kodi 5 - Struktura e një hapi të simulimit</td><td>22</td></tr>
+<tr><td>Kodi 6 - Funksioni regjistrues i fotografive të gjendjes</td><td>23</td></tr>
+<tr><td>Kodi 7 - Përcaktimi i gjendjes pamore të një roboti</td><td>24</td></tr>
+<tr><td>Kodi 8 - Animimi i afrimit drejt pikës së takimit</td><td>25</td></tr>
+<tr><td>Kodi 9 - Shkallëzimi i pozicioneve në përqindje të gjerësisë</td><td>26</td></tr>
+<tr><td>Kodi 10 - Shpërndarja e kartave në korsi vertikale</td><td>27</td></tr>
+<tr><td>Kodi 11 - Kohëmatësi i riprodhimit automatik</td><td>28</td></tr>
+<tr><td>Kodi 12 - Gjenerimi i memoizuar i simulimit</td><td>28</td></tr>
+<tr><td>Kodi 13 - Validimi i hyrjeve të përdoruesit</td><td>29</td></tr>
+</table>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>1. Hyrje</h1>
+<h2>1.1. Hyrje e përgjithshme</h2>
+<p>Studimi i algoritmeve dhe i strukturave të të dhënave përbën një nga shtyllat kryesore të arsimimit në shkenca kompjuterike. Ndërsa përshkrimi tekstual dhe analiza matematikore e kompleksitetit janë të domosdoshme, ato nuk e tregojnë dinamikën e brendshme të një algoritmi, pra mënyrën se si gjendja e tij evoluon nga një hap në tjetrin. Kjo mangësi ndihet veçanërisht te algoritmet që mbështeten në struktura ndihmëse si steku, ku kuptimi i zgjidhjes varet drejtpërdrejt nga aftësia për të ndjekur përmbajtjen e strukturës gjatë ekzekutimit.</p>
+<p>Problemi i njohur "Robot Collisions", i publikuar në platformën LeetCode me numër 2751, paraqet një skenar të thjeshtuar ku disa robotë lëvizin njëkohësisht përgjatë një vije të drejtë dhe shkatërrojnë njëri-tjetrin gjatë përplasjeve [1]. Pavarësisht thjeshtësisë së formulimit, zgjidhja efikase e tij kërkon kombinimin e renditjes me strukturën e të dhënave stek dhe një arsyetim amortizues për të kuptuar pse kompleksiteti nuk degradon në kuadratik.</p>
+<p>Ky punim trajton këtë problem duke u fokusuar jo vetëm në zgjidhjen algoritmike, mirëpo edhe në vizualizimin e tij hap pas hapi. Aplikacioni i zhvilluar me React dhe Vite mundëson simulimin dinamik të lëvizjes së robotëve, ndjekjen e përmbajtjes së stekut në çdo moment, zgjidhjen vizuale të secilës përplasje dhe gjenerimin e një shpjegimi tekstual që buron drejtpërdrejt nga gjendja reale e algoritmit. Vegla e zhvilluar shërben si një mjet interaktiv, i cili i mundëson përdoruesit të kuptojë më qartë logjikën e algoritmit dhe arsyet pse merret secili vendim gjatë ekzekutimit [2].</p>
+<h2>1.2. Motivimi</h2>
+<p>Motivimi për zhvillimin e kësaj vegle ka lindur nga vëzhgimi se studentët që lexojnë zgjidhjen e këtij problemi e kuptojnë relativisht shpejt se përdoret një stek, mirëpo mbeten pa përgjigje për pyetjet më thelbësore: pse pikërisht stek dhe jo një listë apo radhë, pse robotët duhet të renditen paraprakisht sipas pozicionit, pse një robot që lëviz majtas mund të shkatërrojë disa robotë me radhë ndërsa një robot që lëviz djathtas jo, dhe pse cikli i brendshëm nuk e prish kompleksitetin linear të fazës së përplasjeve.</p>
+<p>Këto pyetje kanë përgjigje që bëhen menjëherë të qarta kur gjendja e algoritmit shihet vizualisht në çdo hap. Hulumtimet mbi efektivitetin e vizualizimit të algoritmeve tregojnë se përfitimi pedagogjik nuk vjen thjesht nga shikimi pasiv i një animacioni, por nga angazhimi aktiv i studentit me përmbajtjen, si përmes kontrollit të ritmit të ekzekutimit ashtu edhe përmes parashikimit të hapit të radhës [3]. Pikërisht për këtë arsye, vegla e zhvilluar në këtë punim nuk ofron vetëm një animacion të thjeshtë, por një mjedis ku përdoruesi lëviz lirshëm para dhe prapa nëpër hapat e ekzekutimit.</p>
+<p>Ndërtimi i një aplikacioni në ueb që e demonstron këtë proces është një ide praktike, pasi një vegël e tillë mund të përdoret për mësim, eksperimentim dhe analizë të sjelljes së algoritmeve me stek. Realizimi i algoritmit në mënyrë sa më efikase dhe paraqitja vizuale e tij, e gatshme për zgjerim edhe drejt algoritmeve të tjera të së njëjtës familje, kanë qenë shtysat kryesore që më kanë motivuar në ndërtimin e këtij projekti.</p>
+<h2>1.3. Përshkrimi i problemit</h2>
+<p>Problemi i trajtuar në këtë punim lidhet me simulimin e lëvizjes së <span class=code>n</span> robotëve përgjatë një vije të drejtë dhe përcaktimin e gjendjes përfundimtare pas të gjitha përplasjeve të mundshme. Hyrja përbëhet nga tri struktura me gjatësi të njëjtë: vargu <span class=code>positions</span>, ku <span class=code>positions[i]</span> tregon pozicionin e robotit <span class=code>i</span> në vijë; vargu <span class=code>healths</span>, ku <span class=code>healths[i]</span> tregon pikët e shëndetit të tij; dhe vargu i karaktereve <span class=code>directions</span>, ku <span class=code>directions[i]</span> merr vlerën <span class=code>'L'</span> nëse roboti lëviz majtas ose <span class=code>'R'</span> nëse lëviz djathtas [1].</p>
+<p>Të gjithë robotët nisin të lëvizin njëkohësisht dhe me shpejtësi të njëjtë. Kur dy robotë takohen, ndodh një përplasje, rezultati i së cilës përcaktohet nga krahasimi i shëndeteve të tyre sipas rregullave në vijim.</p>
+<p class=caption><b>Tabela 1. Rregullat e përplasjes mes dy robotëve</b></p>
+<table>
+<tr><th>Rasti</th><th>Kushti</th><th>Rezultati</th></tr>
+<tr><td>1</td><td><span class=code>A.health == B.health</span></td><td>Të dy robotët shkatërrohen</td></tr>
+<tr><td>2</td><td><span class=code>A.health &gt; B.health</span></td><td>Roboti <span class=code>B</span> shkatërrohet, <span class=code>A</span> humb një pikë shëndeti</td></tr>
+<tr><td>3</td><td><span class=code>A.health &lt; B.health</span></td><td>Roboti <span class=code>A</span> shkatërrohet, <span class=code>B</span> humb një pikë shëndeti</td></tr>
+</table>
+<p>Kërkohet vargu i vlerave të shëndetit të robotëve që mbijetojnë, i renditur sipas pozitës origjinale në hyrje dhe jo sipas pozicionit në vijë. Ky detaj është thelbësor për implementimin, sepse algoritmi punon me robotët e renditur sipas pozicionit dhe prandaj indeksi origjinal duhet ruajtur gjatë gjithë procesimit.</p>
+<p>Nga formulimi i problemit rrjedhin tri vëzhgime që përcaktojnë tërësisht zgjidhjen. Së pari, dy robotë që lëvizin në të njëjtin drejtim nuk takohen kurrë, sepse kanë shpejtësi të barabartë dhe distanca mes tyre mbetet konstante. Së dyti, një robot që lëviz majtas i ndjekur nga një robot që lëviz djathtas largohen nga njëri-tjetri dhe nuk përplasen asnjëherë. Së treti, dhe si pasojë e dy vëzhgimeve të para, përplasja ndodh vetëm kur një robot që lëviz djathtas ndodhet në të majtë të një roboti që lëviz majtas.</p>
+<pre>... R →              ← L ...
+              💥</pre>
+<p class=caption><b>Figura 1. Konfigurimi i vetëm që prodhon përplasje mes dy robotëve</b></p>
+<p>Procesi i zgjidhjes zhvillohet sipas këtyre hapave:</p>
+<ol><li>Robotët renditen sipas pozicionit në rritje, duke ruajtur indeksin origjinal të secilit.</li><li>Vija përshkohet nga e majta në të djathtë, robot pas roboti.</li><li>Çdo robot që lëviz djathtas futet në stek, sepse ai nuk mund të goditet nga pas dhe duhet të presë.</li><li>Kur haset një robot që lëviz majtas, ai përballet me elementin në majë të stekut.</li><li>Rezultati i përplasjes përcaktohet nga krahasimi i shëndeteve dhe steku përditësohet përkatësisht.</li><li>Nëse roboti majtas-lëvizës mbijeton, ai vazhdon rrugën dhe përballet me elementin e radhës në stek.</li><li>Në fund, shëndetet e mbijetuesve renditen sipas indeksit origjinal dhe kthehen si rezultat.</li></ol>
+<p>Implementimi duhet të trajtojë saktë edhe një sërë rastesh kufitare: mungesën e plotë të përplasjeve kur të gjithë robotët lëvizin në të njëjtin drejtim, përplasjet me shëndet të barabartë ku të dy robotët zhduken, zinxhirët ku një robot i vetëm shkatërron disa robotë me radhë duke humbur nga një pikë shëndeti në secilën përplasje, rastin kur asnjë robot nuk mbijeton dhe rezultati është varg bosh, rastin me një robot të vetëm, si dhe hyrjet e dhëna në renditje krejtësisht arbitrare.</p>
+<h2>1.4. Organizimi i punimit</h2>
+<p>Dokumenti përbëhet prej 7 kapitujve, si në vijim:</p>
+<p><b>Kapitulli 1 - Hyrja</b></p>
+<p>Tregon temën e punimit, duke përfshirë hyrjen e përgjithshme, motivimin, përshkrimin e problemit dhe mënyrën e organizimit të të gjithë dokumentit. Ky kapitull vendos bazat për kuptimin e mëtejshëm të temës dhe rëndësinë e saj.</p>
+<p><b>Kapitulli 2 - Konceptet Themelore</b></p>
+<p>Përmban nocionet bazë teorike që lidhen me algoritmet, notacionet asimptotike, analizën e kompleksitetit dhe strukturën e të dhënave stek. Ky kapitull shërben si fundament matematikor dhe konceptual për të kuptuar qasjen algoritmike të përdorur më vonë.</p>
+<p><b>Kapitulli 3 - Teknologjitë e Përdorura</b></p>
+<p>Përshkruan mjedisin e zhvillimit dhe teknologjitë kryesore të përdorura në realizimin e sistemit, duke përfshirë veglat, mjediset e programimit dhe mjetet ndihmëse gjatë implementimit të projektit.</p>
+<p><b>Kapitulli 4 - Zhvillimi dhe Vizualizimi i Algoritmit</b></p>
+<p>Shqyrton në detaje qasjen algoritmike të përdorur, duke përfshirë implementimin e zgjidhjes me stek, mekanizmin e gjenerimit të hapave të simulimit, animimin e lëvizjes së robotëve, validimin e hyrjeve dhe paraqitjen vizuale të procesit. Ky kapitull përbën pjesën kryesore të punimit, ku analizohet funksionimi i brendshëm i zgjidhjes.</p>
+<p><b>Kapitulli 5 - Rezultatet e Testimit</b></p>
+<p>Paraqet testimet e kryera mbi algoritmin në skenarë të ndryshëm, analizën e sjelljes së tij dhe interpretimin e rezultateve të marra. Diskutohen saktësia, mbulueshmëria e rasteve kufitare dhe efektiviteti i qasjes së propozuar.</p>
+<p><b>Kapitulli 6 - Përfundimet</b></p>
+<p>Përmbledh konkluzionet kryesore të punimit, vlerëson arritjet dhe diskuton mundësitë për zgjerim, përmirësim dhe hulumtim të mëtejshëm në këtë fushë.</p>
+<p><b>Kapitulli 7 - Conclusions</b></p>
+<p>Përmban konkluzionet në gjuhën angleze.</p>
+<p><b>Referencat</b></p>
+<p>Përmban listën e referencave të përdorura për punimin e temës.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>2. Konceptet themelore</h1>
+<h2>2.1. Definicioni i algoritmit</h2>
+<p>Fjala "Algoritëm" do të thotë një grup rregullash apo instruksionesh që duhet ndjekur për zgjidhjen e një problemi. Algoritmet janë të pavarura nga gjuha, ato janë thjesht udhëzime që mund të implementohen në çdo gjuhë programimi dhe gjithsesi të japin të njëjtin rezultat [4].</p>
+<p>Një algoritëm karakterizohet nga disa veti themelore. Ai duhet të ketë hyrje të përcaktuara qartë dhe të prodhojë dalje të përcaktuara qartë. Çdo hap i tij duhet të jetë i qartë dhe pa dykuptimësi. Algoritmi duhet të përfundojë pas një numri të fundëm hapash dhe duhet të jetë efikas, pra të mos kryejë punë të panevojshme.</p>
+<p>Algoritmet luajnë një rol thelbësor në shumë fusha dhe kanë përdorime të shumta. Disa prej fushave kryesore ku përdoren algoritmet janë: Shkenca Kompjuterike, Matematika, Inteligjenca Artificiale, Kërkimi Operacional dhe Bioinformatika [4].</p>
+<p>Në kontekstin e këtij punimi, algoritmi i trajtuar merr si hyrje tri vargje me gjatësi të njëjtë dhe prodhon si dalje një varg numrash të plotë. Ai përfundon gjithmonë pas një numri të fundëm hapash, sepse çdo iteracion ose e zhvendos përpara pozitën e leximit në vijë, ose e zvogëlon madhësinë e stekut.</p>
+<h2>2.2. Notacionet asimptotike</h2>
+<p>Notacionet asimptotike janë mjete matematikore që përshkruajnë sjelljen e një funksioni kur argumenti i tij tenton drejt pafundësisë. Në analizën e algoritmeve ato përdoren për të shprehur mënyrën se si rritet koha e ekzekutimit ose hapësira e nevojshme në varësi të madhësisë së hyrjes, pa u ndikuar nga faktorë konstantë apo nga karakteristikat e pajisjes konkrete [5].</p>
+<p><b>Notacioni Big-O.</b> Shënimi <span class=code>f(n) = O(g(n))</span> do të thotë se ekzistojnë konstantet pozitive <span class=code>c</span> dhe <span class=code>n₀</span> të tilla që <span class=code>f(n) ≤ c · g(n)</span> për çdo <span class=code>n ≥ n₀</span>. Ky notacion përcakton një kufi të sipërm dhe përdoret më së shpeshti, sepse tregon rastin më të keq të mundshëm.</p>
+<p class=caption><b>Figura 2. Paraqitja grafike e notacionit Big-O [5]</b></p>
+<p class=placeholder><i>[Vend për figurën: grafiku ku kurba c·g(n) qëndron mbi kurbën f(n) pas pikës n₀.]</i></p>
+<p><b>Notacioni Omega.</b> Shënimi <span class=code>f(n) = Ω(g(n))</span> përcakton një kufi të poshtëm, pra tregon se funksioni nuk mund të rritet më ngadalë sesa <span class=code>g(n)</span>.</p>
+<p><b>Notacioni Theta.</b> Shënimi <span class=code>f(n) = Θ(g(n))</span> përdoret kur <span class=code>g(n)</span> është njëkohësisht kufi i sipërm dhe i poshtëm, pra kur rritja e funksionit është e kufizuar ngushtë nga të dyja anët.</p>
+<p class=caption><b>Figura 3. Krahasimi i funksioneve të rritjes O(n), O(n log n) dhe O(n²) [6]</b></p>
+<p class=placeholder><i>[Vend për figurën: grafiku krahasues i tri kurbave të rritjes.]</i></p>
+<h2>2.3. Kompleksiteti i algoritmeve</h2>
+<p>Kompleksiteti i një algoritmi ndahet në kompleksitet kohor dhe kompleksitet hapësinor. I pari mat numrin e operacioneve elementare që kryhen, ndërsa i dyti mat sasinë e memories shtesë që kërkohet përtej hyrjes [7].</p>
+<p>Në analizën e kompleksitetit kohor dallohen tri raste: rasti më i mirë, rasti mesatar dhe rasti më i keq. Në praktikë, analiza e rastit më të keq është më e dobishmja, sepse ofron një garanci që koha e ekzekutimit nuk do ta tejkalojë një kufi të caktuar.</p>
+<p>Një koncept i veçantë me rëndësi për këtë punim është <b>analiza e amortizuar</b>. Ajo përdoret kur një operacion i vetëm mund të jetë i shtrenjtë, mirëpo kostoja e tij shpërndahet mbi një sekuencë të tërë operacionesh, duke dhënë një kosto mesatare shumë më të ulët. Në algoritmin e trajtuar këtu, cikli i brendshëm <span class=code>while</span> mund të kryejë disa iteracione për një robot të vetëm, mirëpo numri total i iteracioneve përgjatë gjithë ekzekutimit mbetet linear, siç do të argumentohet në seksionin 4.5.</p>
+<h2>2.4. Struktura e të dhënave stek</h2>
+<p>Steku është një strukturë lineare e të dhënave që funksionon sipas parimit LIFO (Last In First Out), ku elementi i fundit i futur është i pari që del. Ai përkufizohet nga tri operacione themelore: <span class=code>push</span>, që fut një element në majë; <span class=code>pop</span>, që largon elementin e majës; dhe <span class=code>peek</span>, që lexon elementin e majës pa e larguar. Të tria këto operacione kryhen në kohë konstante O(1) [8].</p>
+<p class=caption><b>Figura 4. Parimi LIFO i strukturës stek [8]</b></p>
+<p class=placeholder><i>[Vend për figurën: paraqitja e operacioneve push dhe pop mbi një stek.]</i></p>
+<p>Steku është struktura e duhur për problemin e trajtuar për një arsye konceptuale të qartë. Duke i procesuar robotët nga e majta në të djathtë, çdo robot që lëviz djathtas përfaqëson një përplasje të mundshme të pazgjidhur. Kur haset një robot që lëviz majtas, ai godet detyrimisht robotin më të afërt djathtas-lëvizës që ndodhet në të majtë të tij, pra pikërisht elementin e fundit të futur. Kjo është saktësisht semantika LIFO.</p>
+<p>Nëse roboti majtas-lëvizës e fiton përplasjen, ai vazhdon rrugën dhe përballet me elementin e radhës në stek, çka modelohet natyrshëm nga një cikël që vazhdon derisa steku zbrazet ose roboti aktual shkatërrohet. Një radhë me disiplinë FIFO nuk do ta zgjidhte problemin, sepse do ta nxirrte robotin më të largët në vend të atij më të afërt.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>3. Teknologjitë e përdorura</h1>
+<h2>3.1. JavaScript dhe React</h2>
+<p><b>JavaScript</b> është gjuha e vetme programuese që ekzekutohet në mënyrë natyrore në të gjithë shfletuesit modernë, çka e bën zgjedhjen e detyrueshme për aplikacione që funksionojnë tërësisht në anën e klientit. Në këtë punim është përdorur standardi ECMAScript 2022, i cili ofron sintaksë moderne për punën me vargje dhe objekte, si metodat <span class=code>map</span>, <span class=code>filter</span> dhe <span class=code>sort</span>, të cilat përdoren gjerësisht në implementimin e algoritmit.</p>
+<p><b>React</b> është një bibliotekë e zhvilluar nga Meta për ndërtimin e ndërfaqeve të përdoruesit, e bazuar në komponentë të ripërdorshëm [9]. Parimi i saj themelor është modeli deklarativ: zhvilluesi përshkruan se si duhet të duket ndërfaqja për një gjendje të caktuar, ndërsa React kujdeset për përditësimin e DOM-it kur gjendja ndryshon.</p>
+<p>React u zgjodh për këtë projekt sepse modeli i tij deklarativ përputhet në mënyrë të natyrshme me arkitekturën e zgjedhur. Në aplikacionin e zhvilluar, gjendja kryesore është thjesht indeksi i hapit aktual të simulimit, ndërsa e gjithë pamja është funksion i pastër i asaj gjendjeje. Ndryshimi i indeksit shkakton automatikisht rirenderimin e vijës së robotëve, të panelit shpjegues dhe të rezultatit, pa qenë nevoja për manipulim manual të elementeve.</p>
+<p>Në projekt është përdorur versioni React 18.3.1, së bashku me sintaksën JSX, e cila mundëson shkrimin e strukturës së ndërfaqes brenda kodit JavaScript.</p>
+<h2>3.2. Vite</h2>
+<p><b>Vite</b> është një mjet modern ndërtimi dhe server zhvillimi për aplikacione në ueb [10]. Ndryshe nga mjetet tradicionale që e paketojnë të gjithë aplikacionin para se ta shërbejnë, Vite i shfrytëzon modulet native ES të shfletuesit gjatë zhvillimit, çka rezulton në nisje pothuajse të menjëhershme të serverit dhe në përditësim shumë të shpejtë të moduleve përmes mekanizmit HMR (Hot Module Replacement).</p>
+<p>Për ndërtimin e versionit të prodhimit, Vite përdor Rollup, i cili prodhon paketa të optimizuara dhe të minifikuara. Në projektin e zhvilluar, ndërtimi i plotë përfundon për rreth 2,5 sekonda.</p>
+<p>Në projekt është përdorur versioni Vite 5.4.11. Zgjedhja e versionit 5 në vend të versioneve më të reja u bë për arsye përputhshmërie: mjedisi i zhvillimit përdor Node.js 18.16.0, ndërsa versionet më të reja të Vite kërkojnë Node.js 20.19 ose më të ri.</p>
+<h2>3.3. Mjediset dhe mjetet e zhvillimit</h2>
+<p><b>Node.js</b> është mjedisi i ekzekutimit të JavaScript jashtë shfletuesit dhe përdoret gjatë zhvillimit për ekzekutimin e serverit, të mjeteve të ndërtimit dhe të testeve. Në këtë projekt është përdorur versioni 18.16.0, së bashku me menaxherin e paketave npm 9.5.1.</p>
+<p><b>Visual Studio Code</b> është redaktori i përdorur për shkrimin e kodit, i zgjedhur për shkak të mbështetjes së integruar për JavaScript, React dhe terminalin.</p>
+<p><b>Vitest</b> është korniza e testimit e përdorur për verifikimin e saktësisë së algoritmit [11]. Ajo u zgjodh sepse e ripërdor konfigurimin ekzistues të Vite-s dhe nuk kërkon konfigurim shtesë për transformimin e sintaksës JSX. Në projekt është përdorur versioni 2.1.8.</p>
+<p><b>CSS3</b> është përdorur për stilizimin e ndërfaqes, i shkruar tërësisht me dorë pa përdorimin e kornizave si Bootstrap apo Tailwind. Kjo zgjedhje u bë në përputhje me parimin e minimizimit të varësive. Për menaxhimin e temës janë përdorur variablat CSS (custom properties), të cilat mundësojnë përcaktimin qendror të ngjyrave, hapësirave dhe kohëzgjatjeve të animacioneve [12].</p>
+<p><b>Git</b> është përdorur për menaxhimin e versioneve të kodit burimor.</p>
+<p>Tabela në vijim përmbledh teknologjitë kryesore së bashku me versionet përkatëse.</p>
+<table>
+<tr><th>Teknologjia</th><th>Versioni</th><th>Roli në projekt</th></tr>
+<tr><td>React</td><td>18.3.1</td><td>Biblioteka e ndërfaqes dhe menaxhimi i gjendjes</td></tr>
+<tr><td>React DOM</td><td>18.3.1</td><td>Renderimi i komponentëve në shfletues</td></tr>
+<tr><td>Vite</td><td>5.4.11</td><td>Serveri i zhvillimit dhe ndërtimi i prodhimit</td></tr>
+<tr><td>@vitejs/plugin-react</td><td>4.3.4</td><td>Përkrahja e JSX dhe Fast Refresh</td></tr>
+<tr><td>Vitest</td><td>2.1.8</td><td>Korniza e testimit automatik</td></tr>
+<tr><td>Node.js</td><td>18.16.0</td><td>Mjedisi i zhvillimit</td></tr>
+<tr><td>npm</td><td>9.5.1</td><td>Menaxheri i paketave</td></tr>
+</table>
+<p>Vlen të theksohet se aplikacioni nuk përdor asnjë backend. I gjithë procesimi kryhet në shfletuesin e përdoruesit, çka e bën veglën të pavarur nga infrastruktura e serverit dhe të përshtatshme për shpërndarje si faqe statike.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>4. Zhvillimi dhe vizualizimi i algoritmit</h1>
+<h2>4.1. Qasja e përgjithshme e algoritmit</h2>
+<p>Algoritmi i zgjidhjes së përplasjeve funksionon në një kalim të vetëm mbi robotët e renditur. Në përgjithësi ai:</p>
+<ol><li>Ndërton një objekt për secilin robot, duke ruajtur indeksin origjinal të tij.</li><li>I rendit robotët sipas pozicionit në rritje.</li><li>E përshkon vijën nga e majta në të djathtë.</li><li>I fut në stek të gjithë robotët që lëvizin djathtas.</li><li>Për çdo robot që lëviz majtas, zgjidh të gjitha përplasjet me elementet e stekut.</li><li>I mbledh mbijetuesit dhe i rendit sipas indeksit origjinal.</li></ol>
+<p>Rrjedha e përgjithshme e ekzekutimit paraqitet në figurën në vijim.</p>
+<p class=placeholder>[Vend për diagramin: eksportoje diagramin mermaid nga skedari Markdown si figurë dhe vendose këtu.]</p>
+<p class=caption><b>Figura 5. Flowchart-i i përgjithshëm i algoritmit</b></p>
+<p>Kodi burimor i projektit është i organizuar në module me përgjegjësi të ndara qartë. Moduli <span class=code>src/algorithms/robotCollisions.js</span> përmban tërë logjikën algoritmike dhe nuk importon asnjë element të React-it, çka e bën atë të testueshëm dhe të ripërdorshëm në mënyrë të pavarur. Moduli <span class=code>src/utils/helpers.js</span> përmban funksionet ndihmëse për parsimin, validimin dhe shkallëzimin e koordinatave. Dosja <span class=code>src/components/</span> përmban dhjetë komponentët e ndërfaqes, ndërsa <span class=code>src/App.jsx</span> menaxhon gjendjen e riprodhimit.</p>
+<h2>4.2. Implementimi i algoritmit</h2>
+<h3>4.2.1. Ndërtimi dhe renditja e robotëve</h3>
+<p>Çdo robot përfaqësohet nga një objekt me shtatë fusha. Përveç të dhënave që vijnë drejtpërdrejt nga hyrja, objekti ruan edhe indeksin origjinal, flamurin e gjallërisë dhe koordinatën e vizatimit.</p>
+<pre>{
+  id: 0,                // identifikues unik i robotit
+  originalIndex: 0,     // pozita në hyrje, ruhet për rindërtimin e rezultatit
+  position: 5,          // pozicioni fillestar në vijë
+  health: 10,           // shëndeti aktual
+  direction: 'R',       // drejtimi i lëvizjes: 'L' ose 'R'
+  alive: true,          // a është ende në lojë
+  renderPosition: 5     // koordinata në të cilën vizatohet
+}</pre>
+<p class=caption><b>Kodi 1 - Struktura e objektit që përfaqëson një robot</b></p>
+<p>Fusha <span class=code>originalIndex</span> është ajo që mundëson rindërtimin e rezultatit sipas renditjes së hyrjes, ndërsa fusha <span class=code>renderPosition</span> e ndan pozicionin logjik nga ai pamor dhe shërben si bazë për animimin e lëvizjes, siç shpjegohet në seksionin 4.3.3.</p>
+<p>Funksioni <span class=code>buildRobots</span> i ndërton këto objekte dhe i rendit sipas pozicionit.</p>
+<pre>function buildRobots(positions, healths, directions) {
+  const directionList = Array.from(directions);
+
+  return positions
+    .map((position, index) =&gt; ({
+      id: index,
+      originalIndex: index,
+      position,
+      health: healths[index],
+      direction: directionList[index],
+      alive: true,
+      renderPosition: position,
+    }))
+    .sort((a, b) =&gt; a.position - b.position);
+}</pre>
+<p class=caption><b>Kodi 2 - Ndërtimi i objekteve dhe renditja sipas pozicionit</b></p>
+<p>Përdorimi i metodës <span class=code>map</span> krijon një varg krejtësisht të ri, prandaj vargjet e dhëna nga thirrësi nuk modifikohen. Kjo veti është verifikuar me një test të veçantë dhe është e rëndësishme sepse funksioni thirret disa herë me të njëjtat të dhëna hyrëse gjatë punës së aplikacionit.</p>
+<h3>4.2.2. Zgjidhja e përplasjeve me stek</h3>
+<p>Zemra e algoritmit është funksioni <span class=code>robotCollisions</span>, i cili është mbajtur qëllimisht i shkurtër dhe pa asnjë element instrumentimi, në mënyrë që të jetë i lehtë për t'u krahasuar me zgjidhjen referente të problemit.</p>
+<pre>export function robotCollisions(positions, healths, directions) {
+  const robots = buildRobots(positions, healths, directions);
+  const stack = [];
+
+  for (const current of robots) {
+    if (current.direction === 'R') {
+      stack.push(current);
+      continue;
+    }
+
+    // Roboti që lëviz majtas kalon nëpër çdo robot djathtas-lëvizës
+    // të pazgjidhur derisa vdes ose steku zbrazet.
+    while (stack.length &gt; 0 &amp;&amp; current.alive) {
+      const top = stack[stack.length - 1];
+
+      if (top.health === current.health) {
+        top.alive = false;
+        current.alive = false;
+        stack.pop();
+      } else if (top.health &gt; current.health) {
+        top.health -= 1;
+        current.alive = false;
+      } else {
+        current.health -= 1;
+        top.alive = false;
+        stack.pop();
+      }
+    }
+  }
+
+  return collectResult(robots);
+}</pre>
+<p class=caption><b>Kodi 3 - Zgjidhja e përplasjeve me anë të stekut</b></p>
+<p>Struktura e kodit pasqyron drejtpërdrejt tri rastet e Tabelës 1. Vlen të theksohen dy detaje implementimi. Së pari, kushti i ciklit <span class=code>while</span> përfshin <span class=code>current.alive</span>, sepse roboti majtas-lëvizës mund të shkatërrohet gjatë një përplasjeje dhe atëherë cikli duhet të ndalet menjëherë. Së dyti, në rastin e dytë, kur fiton roboti në majë të stekut, ai <b>nuk</b> hiqet nga steku, sepse mund të përballet edhe me robotë të tjerë majtas-lëvizës që vijnë më vonë.</p>
+<p>Meqë të gjithë elementet e stekut janë me përkufizim robotë që lëvizin djathtas, nuk ka nevojë për kontroll shtesë të drejtimit brenda ciklit.</p>
+<p>Në fund, mbijetuesit filtrohen dhe renditen sipas indeksit origjinal.</p>
+<pre>function collectResult(robots) {
+  return robots
+    .filter((robot) =&gt; robot.alive)
+    .sort((a, b) =&gt; a.originalIndex - b.originalIndex)
+    .map((robot) =&gt; robot.health);
+}</pre>
+<p class=caption><b>Kodi 4 - Rindërtimi i rezultatit sipas renditjes origjinale</b></p>
+<h2>4.3. Gjenerimi i hapave të simulimit</h2>
+<p>Parimi themelor arkitekturor i këtij projekti është që <b>algoritmi gjeneron gjendjet, ndërsa React vetëm i vizaton ato</b>. Kjo do të thotë se nuk ekziston asnjë animacion i pavarur nga ekzekutimi real i algoritmit. Rrjedha e të dhënave paraqitet në figurën në vijim.</p>
+<p class=placeholder>[Vend për diagramin: eksportoje diagramin mermaid nga skedari Markdown si figurë dhe vendose këtu.]</p>
+<p class=caption><b>Figura 6. Diagrami i rrjedhës së të dhënave nga hyrja te vizualizimi</b></p>
+<h3>4.3.1. Struktura e një hapi</h3>
+<p>Funksioni <span class=code>generateSimulationSteps</span> ekzekuton të njëjtin algoritëm si <span class=code>robotCollisions</span>, mirëpo pas çdo tranzicioni kuptimplotë regjistron një fotografi të plotë të gjendjes.</p>
+<pre>{
+  type: 'collision',
+  robots: [{ id, originalIndex, label, position, renderPosition,
+             health, direction, alive, state }],
+  stack: [1, 2],
+  currentRobot: 3,
+  collisionPair: [2, 3],
+  destroyedRobots: [],
+  healthChangedRobot: null,
+  message: 'Collision! Robot #2 vs Robot #4.',
+  detail: ['Robot #2 → health 7', 'Robot #4 ← health 5', ...],
+  result: null
+}</pre>
+<p class=caption><b>Kodi 5 - Struktura e një hapi të simulimit</b></p>
+<p>Fusha <span class=code>message</span> përmban titullin e shkurtër të hapit, ndërsa <span class=code>detail</span> përmban rreshtat shpjegues, të cilët gjenerohen nga vlerat reale të atij momenti dhe kurrë nuk janë tekste të fiksuara paraprakisht. Fusha <span class=code>result</span> mbushet vetëm në hapin e fundit.</p>
+<p>Simulimi prodhon dhjetë lloje të ndryshme hapash.</p>
+<p class=caption><b>Tabela 2. Llojet e hapave të gjeneruar nga simulimi</b></p>
+<table>
+<tr><th>Lloji</th><th>Kuptimi</th></tr>
+<tr><td><span class=code>initialize</span></td><td>Ndërtimi i robotëve nga të dhënat hyrëse</td></tr>
+<tr><td><span class=code>sort</span></td><td>Renditja e robotëve sipas pozicionit</td></tr>
+<tr><td><span class=code>process</span></td><td>Fillimi i procesimit të një roboti</td></tr>
+<tr><td><span class=code>push</span></td><td>Futja e një roboti djathtas-lëvizës në stek</td></tr>
+<tr><td><span class=code>approach</span></td><td>Dy robotë lëvizin drejt njëri-tjetrit</td></tr>
+<tr><td><span class=code>collision</span></td><td>Momenti i takimit dhe krahasimi i shëndeteve</td></tr>
+<tr><td><span class=code>robotDestroyed</span></td><td>Shkatërrimi i njërit ose i të dy robotëve</td></tr>
+<tr><td><span class=code>healthReduced</span></td><td>Zvogëlimi i shëndetit të robotit fitues</td></tr>
+<tr><td><span class=code>survivor</span></td><td>Mbledhja e mbijetuesve</td></tr>
+<tr><td><span class=code>complete</span></td><td>Përfundimi dhe prodhimi i rezultatit</td></tr>
+</table>
+<h3>4.3.2. Regjistrimi i gjendjes</h3>
+<p>Funksioni i brendshëm <span class=code>record</span> është përgjegjës për ngrirjen e gjendjes aktuale në një hap të ri.</p>
+<pre>const record = ({ type, message, detail = [], currentRobot = null,
+                  collisionPair = null, destroyedRobots = [],
+                  healthChangedRobot = null, survivors = false,
+                  result = null }) =&gt; {
+  const stackIds = stack.map((robot) =&gt; robot.id);
+
+  steps.push({
+    type, message, detail, currentRobot, collisionPair,
+    destroyedRobots, healthChangedRobot, result,
+    stack: stackIds,
+    robots: robots.map((robot) =&gt; ({
+      id: robot.id,
+      originalIndex: robot.originalIndex,
+      label: robotLabel(robot),
+      position: robot.position,
+      renderPosition: robot.renderPosition,
+      health: robot.health,
+      direction: robot.direction,
+      alive: robot.alive,
+      state: resolveState(robot, {
+        stackIds, currentRobot, collisionPair, survivors,
+      }),
+    })),
+  });
+};</pre>
+<p class=caption><b>Kodi 6 - Funksioni regjistrues i fotografive të gjendjes</b></p>
+<p>Detaji më i rëndësishëm i këtij funksioni është se ai krijon <b>objekte krejtësisht të reja</b> për secilin robot, dhe jo referenca drejt objekteve të punës. Nëse do të ruheshin referencat, të gjitha hapat do të tregonin gjendjen përfundimtare, sepse objektet vazhdojnë të modifikohen gjatë ekzekutimit. Kjo pandryshueshmëri është ajo që i mundëson përdoruesit të lëvizë lirshëm para dhe prapa nëpër hapa pa e prishur simulimin.</p>
+<p>Gjendja pamore e secilit robot nuk ruhet në objektin e punës, por llogaritet në momentin e regjistrimit nga funksioni <span class=code>resolveState</span>.</p>
+<pre>function resolveState(robot, { stackIds, currentRobot, collisionPair, survivors }) {
+  if (!robot.alive) return 'destroyed';
+  if (collisionPair &amp;&amp; collisionPair.includes(robot.id)) return 'colliding';
+  if (survivors) return 'survivor';
+  if (robot.id === currentRobot) return 'current';
+  if (stackIds.includes(robot.id)) return 'stacked';
+  return 'idle';
+}</pre>
+<p class=caption><b>Kodi 7 - Përcaktimi i gjendjes pamore të një roboti</b></p>
+<p>Radha e kontrolleve është e qëllimshme dhe pasqyron një hierarki prioritetesh: një robot i shkatërruar paraqitet gjithmonë si i shkatërruar, pavarësisht se çfarë roli kishte më parë; një robot në përplasje ka përparësi ndaj atij thjesht aktual; dhe një robot në stek shënohet si i tillë vetëm nëse nuk plotëson asnjë kusht më specifik.</p>
+<h3>4.3.3. Animimi i lëvizjes drejt pikës së takimit</h3>
+<p>Sfida teknike më interesante e projektit ishte si të tregohet lëvizja fizike e robotëve pa shpikur sjellje që algoritmi nuk e kryen. Algoritmi është thelbësisht logjik dhe jo kohor: ai nuk e simulon lëvizjen hap pas hapi, por i zgjidh përplasjet drejtpërdrejt.</p>
+<p>Zgjidhja u bazua në ndarjen e qartë mes fushës <span class=code>position</span>, e cila mbetet konstante dhe përfaqëson pozicionin fillestar, dhe fushës <span class=code>renderPosition</span>, e cila ndryshon vetëm atëherë kur roboti udhëton realisht drejt një përplasjeje. Meqë të gjithë robotët lëvizin me shpejtësi të njëjtë, pika e takimit të dy robotëve është saktësisht mesi i distancës mes tyre.</p>
+<pre>const midpoint = (rightRobot.renderPosition + current.renderPosition) / 2;
+const rightStart = rightRobot.renderPosition;
+const leftStart = current.renderPosition;
+
+// Korniza "approach": të dy robotët përshkojnë 78% të rrugës drejt takimit.
+rightRobot.renderPosition = rightStart + (midpoint - rightStart) * APPROACH_RATIO;
+current.renderPosition = leftStart + (midpoint - leftStart) * APPROACH_RATIO;
+
+record({ type: STEP_TYPES.APPROACH, ... });
+
+// Korniza "collision": të dy robotët arrijnë pikën e takimit.
+rightRobot.renderPosition = midpoint;
+current.renderPosition = midpoint;
+
+record({ type: STEP_TYPES.COLLISION, ... });</pre>
+<p class=caption><b>Kodi 8 - Animimi i afrimit drejt pikës së takimit</b></p>
+<p>Konstantja <span class=code>APPROACH_RATIO</span>, e caktuar në vlerën 0,78, përcakton sa afër vijnë robotët në kornizën paraprake. Roboti fitues e ruan koordinatën e re edhe pas zgjidhjes së përplasjes, prandaj lëvizja duket e vazhdueshme dhe nuk kthehet asnjëherë prapa. Kjo është veçanërisht e dukshme te zinxhirët e përplasjeve, ku një robot majtas-lëvizës shihet qartë duke përparuar drejt të majtës ndërsa shkatërron një nga një kundërshtarët e tij.</p>
+<h2>4.4. Vizualizimi i algoritmit</h2>
+<h3>4.4.1. Vizualizimi i vijës dhe i robotëve</h3>
+<p>Komponenti <span class=code>RobotVisualizer</span> është përgjegjës për vizatimin e vijës së botës dhe të të gjithë robotëve për hapin aktual. Ai zgjidh tri probleme të veçanta paraqitjeje.</p>
+<p><b>Shkallëzimi i koordinatave.</b> Pozicionet reale të robotëve mund të jenë çfarëdo numra të plotë, prandaj ato duhet të shndërrohen në përqindje të gjerësisë së disponueshme.</p>
+<pre>export function scalePosition(position, min, max, padding = 8) {
+  if (!Number.isFinite(position)) return 50;
+  if (max === min) return 50;
+
+  const ratio = (position - min) / (max - min);
+  return padding + ratio * (100 - padding * 2);
+}</pre>
+<p class=caption><b>Kodi 9 - Shkallëzimi i pozicioneve në përqindje të gjerësisë</b></p>
+<p>Parametri <span class=code>padding</span> lë hapësirë në të dy skajet, në mënyrë që kartat e robotëve në ekstremitete të mos priten. Vlera e tij llogaritet dinamikisht sipas gjerësisë reale të kontejnerit.</p>
+<p><b>Shmangia e mbivendosjes.</b> Kur robotët janë afër njëri-tjetrit, kartat e tyre do të mbivendoseshin. Për ta shmangur këtë, kartat shpërndahen në deri në gjashtë korsi vertikale me një algoritëm lakmitar që kontrollon nëse karta e re fillon pas fundit të kartës së fundit në atë korsi.</p>
+<pre>function assignLane(laneRightEdge, percent, width) {
+  const start = percent - width / 2;
+  const end = percent + width / 2;
+
+  for (let lane = 0; lane &lt; laneRightEdge.length; lane += 1) {
+    if (start &gt;= laneRightEdge[lane]) {
+      laneRightEdge[lane] = end;
+      return lane;
+    }
+  }
+
+  if (laneRightEdge.length &lt; MAX_LANES) {
+    laneRightEdge.push(end);
+    return laneRightEdge.length - 1;
+  }
+
+  let best = 0;
+  for (let lane = 1; lane &lt; laneRightEdge.length; lane += 1) {
+    if (laneRightEdge[lane] &lt; laneRightEdge[best]) best = lane;
+  }
+  laneRightEdge[best] = Math.max(laneRightEdge[best], end);
+  return best;
+}</pre>
+<p class=caption><b>Kodi 10 - Shpërndarja e kartave në korsi vertikale</b></p>
+<p>Gjerësia e kartës shprehur në përqindje varet nga gjerësia reale e ekranit, e cila matet me <span class=code>ResizeObserver</span>. Kjo e bën paraqitjen korrekte si në ekrane të gjera ashtu edhe në pajisje mobile.</p>
+<p><b>Lartësia e qëndrueshme.</b> Lartësia e skenës rezervohet sipas të gjithë robotëve në pozicionet e tyre fillestare, edhe kur disa prej tyre janë shkatërruar. Pa këtë masë, skena do të tkurrej sa herë që një robot largohej nga vija dhe përmbajtja poshtë saj do të lëvizte vazhdimisht.</p>
+<p>Robotët e shkatërruar largohen nga vija sapo përplasja e tyre përfundon, çka pasqyron gjendjen fizike reale dhe e mban pamjen të pastër.</p>
+<h3>4.4.2. Kontrollet e riprodhimit</h3>
+<p>Komponenti <span class=code>App</span> mban tërë gjendjen e aplikacionit: vargjet hyrëse, indeksin e hapit aktual, statusin e riprodhimit, shpejtësinë dhe gjendjen e dialogut shpjegues. Riprodhimi automatik realizohet me një efekt anësor që planifikon një kohëmatës për hapin e radhës.</p>
+<pre>useEffect(() =&gt; {
+  if (!isPlaying || totalSteps === 0) return undefined;
+
+  if (safeIndex &gt;= lastIndex) {
+    setIsPlaying(false);
+    return undefined;
+  }
+
+  const delay = SPEEDS.find((option) =&gt; option.id === speed)?.delay ?? 700;
+  const timer = window.setTimeout(() =&gt; {
+    setStepIndex((index) =&gt; Math.min(index + 1, lastIndex));
+  }, delay);
+
+  return () =&gt; window.clearTimeout(timer);
+}, [isPlaying, safeIndex, lastIndex, speed, totalSteps]);</pre>
+<p class=caption><b>Kodi 11 - Kohëmatësi i riprodhimit automatik</b></p>
+<p>Funksioni pastrues i kthyer nga efekti garanton se nuk mbeten kohëmatës aktivë kur përdoruesi ndalon riprodhimin ose ndryshon shpejtësinë. Riprodhimi ndalet vetvetiu në hapin e fundit. Shpejtësitë e disponueshme janë: e ngadaltë me 1400 ms, normale me 700 ms dhe e shpejtë me 280 ms për hap.</p>
+<p>Simulimi rigjenerohet vetëm kur ndryshojnë hyrjet, falë memoizimit.</p>
+<pre>const validation = useMemo(() =&gt; validateInput(inputs), [inputs]);
+
+const simulation = useMemo(() =&gt; {
+  if (!validation.ok) return null;
+  const { positions, healths, directions } = validation.parsed;
+  return generateSimulationSteps(positions, healths, directions);
+}, [validation]);</pre>
+<p class=caption><b>Kodi 12 - Gjenerimi i memoizuar i simulimit</b></p>
+<h3>4.4.3. Validimi i hyrjeve</h3>
+<p>Përdoruesi i shënon të dhënat si tekst i lirë, prandaj parsimi është bërë tolerant ndaj formateve të ndryshme. Pranohen shkrimet <span class=code>5, 4, 3</span>, <span class=code>[5,4,3]</span> dhe <span class=code>5 4 3</span> për numrat, si dhe <span class=code>RRLL</span>, <span class=code>R,R,L,L</span> dhe shkronjat e vogla për drejtimet.</p>
+<pre>export function validateInput({ positions, healths, directions }) {
+  const errors = [];
+  const parsedPositions = parseNumberList(positions);
+  const parsedHealths = parseNumberList(healths);
+  const parsedDirections = parseDirections(directions);
+
+  if (positionCount &gt; 0 &amp;&amp; healthCount &gt; 0 &amp;&amp; positionCount !== healthCount) {
+    errors.push('Positions and healths must contain the same number of elements.');
+  }
+
+  const duplicatePositions = findDuplicates(parsedPositions.values);
+  if (duplicatePositions.length &gt; 0) {
+    errors.push(`Positions must be unique. Repeated: ${duplicatePositions.join(', ')}.`);
+  }
+
+  // ... kontrollet e tjera
+
+  return errors.length &gt; 0
+    ? { ok: false, errors, parsed: null }
+    : { ok: true, errors: [], parsed: { /* vlerat e parsuara */ } };
+}</pre>
+<p class=caption><b>Kodi 13 - Validimi i hyrjeve të përdoruesit</b></p>
+<p>Validuesi i kthen të gjitha gabimet njëkohësisht dhe jo vetëm të parin e hasur, në mënyrë që përdoruesi t'i rregullojë ato së bashku.</p>
+<p class=caption><b>Tabela 3. Rregullat e validimit të hyrjeve</b></p>
+<table>
+<tr><th>Rregulla</th><th>Mesazhi i shfaqur</th></tr>
+<tr><td>Gjatësi e njëjtë e vargjeve</td><td>Positions and healths must contain the same number of elements.</td></tr>
+<tr><td>Pozicionet numra të plotë</td><td>Positions must be integers.</td></tr>
+<tr><td>Pozicionet unike</td><td>Positions must be unique. Repeated: ...</td></tr>
+<tr><td>Shëndetet numra pozitivë</td><td>Healths must be positive integers.</td></tr>
+<tr><td>Vetëm karakteret L dhe R</td><td>Directions may only contain L or R.</td></tr>
+<tr><td>Maksimumi 24 robotë</td><td>Use at most 24 robots so the simulation stays readable.</td></tr>
+</table>
+<p>Kufiri prej 24 robotësh është një vendim pamor dhe jo algoritmik. Algoritmi funksionon me hyrje shumë më të mëdha, mirëpo mbi këtë numër vizualizimi humbet lexueshmërinë.</p>
+<h2>4.5. Analiza e kompleksitetit</h2>
+<p>Algoritmi përbëhet nga katër faza të njëpasnjëshme, të cilat analizohen veçmas.</p>
+<p><b>Faza e ndërtimit.</b> Krijimi i <span class=code>n</span> objekteve kërkon një kalim të vetëm mbi vargjet hyrëse, pra <span class=code>O(n)</span>.</p>
+<p><b>Faza e renditjes.</b> Renditja e <span class=code>n</span> objekteve sipas pozicionit kryhet me metodën standarde <span class=code>sort</span>, e cila është një renditje krahasuese me kompleksitet <span class=code>O(n log n)</span>.</p>
+<p><b>Faza e përplasjeve.</b> Në pamje të parë, cikli i dyfishtë i përbërë nga një <span class=code>for</span> i jashtëm dhe një <span class=code>while</span> i brendshëm sugjeron një kompleksitet <span class=code>O(n²)</span>. Kjo vlerësim është i pasaktë dhe kërkon një arsyetim amortizues.</p>
+<p>Le të vërejmë se çdo iteracion i ciklit <span class=code>while</span> përfundon detyrimisht me njërën nga dy ngjarjet në vijim:</p>
+<ul><li>një operacion <span class=code>pop</span> nga steku, që ndodh kur roboti djathtas-lëvizës shkatërrohet, ose</li><li>shkatërrimin e robotit aktual, që shkakton daljen e menjëhershme nga cikli.</li></ul>
+<p>Meqë secili robot futet në stek maksimalisht një herë dhe nxirret prej tij maksimalisht një herë, numri i përgjithshëm i operacioneve <span class=code>pop</span> përgjatë gjithë ekzekutimit është i kufizuar nga <span class=code>n</span>. Ndërkohë, numri i daljeve nga cikli për shkak të shkatërrimit të robotit aktual është gjithashtu i kufizuar nga <span class=code>n</span>, sepse çdo robot mund të shkatërrohet vetëm një herë. Prandaj:</p>
+<pre>Numri total i iteracioneve të while ≤ n + n = 2n = O(n)</pre>
+<p>Faza e përplasjeve është pra <span class=code>O(n)</span> e amortizuar.</p>
+<p><b>Faza e rindërtimit.</b> Filtrimi i mbijetuesve kërkon <span class=code>O(n)</span>, ndërsa renditja e tyre sipas indeksit origjinal kërkon <span class=code>O(n log n)</span>. Kjo fazë mund të optimizohet në <span class=code>O(n)</span> duke shkruar drejtpërdrejt në një varg të para-dimensionuar sipas indeksit, mirëpo për qartësi të kodit është ruajtur varianti me renditje.</p>
+<p class=caption><b>Tabela 4. Analiza e kompleksitetit sipas fazave</b></p>
+<table>
+<tr><th>Faza</th><th>Kompleksiteti kohor</th><th>Arsyetimi</th></tr>
+<tr><td>Ndërtimi i objekteve</td><td>O(n)</td><td>Një kalim mbi hyrjet</td></tr>
+<tr><td>Renditja sipas pozicionit</td><td>O(n log n)</td><td>Renditje krahasuese</td></tr>
+<tr><td>Zgjidhja e përplasjeve</td><td>O(n)</td><td>Amortizim: çdo robot futet dhe nxirret një herë</td></tr>
+<tr><td>Rindërtimi i rezultatit</td><td>O(n log n)</td><td>Renditje sipas indeksit origjinal</td></tr>
+<tr><td><b>Totali</b></td><td><b>O(n log n)</b></td><td>Dominon renditja</td></tr>
+</table>
+<p>Duke qenë se renditja dominon mbi të gjitha fazat e tjera, kompleksiteti total kohor është:</p>
+<pre>T(n) = O(n) + O(n log n) + O(n) + O(n log n) = O(n log n)</pre>
+<p><b>Kompleksiteti hapësinor.</b> Algoritmi ruan <span class=code>n</span> objekte robotësh dhe një stek me maksimum <span class=code>n</span> elemente, prandaj hapësira shtesë është <span class=code>O(n)</span>.</p>
+<p>Për versionin e instrumentuar, që ruan një fotografi të plotë të gjendjes për secilin hap, hapësira është <span class=code>O(k · n)</span>, ku <span class=code>k</span> është numri i hapave. Meqë numri i hapave është linear në raport me <span class=code>n</span>, kjo jep <span class=code>O(n²)</span>. Ky është një kompromis i vetëdijshëm: shpenzimi shtesë i hapësirës blen aftësinë për të lëvizur lirshëm para dhe prapa nëpër ekzekutim, gjë që është thelbësore për qëllimin edukativ dhe krejtësisht e papërfillshme për vlerat e <span class=code>n</span> deri në 24.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>5. Rezultatet e testimit</h1>
+<p>Në këtë kapitull paraqesim dhe analizojmë rezultatet e testimit të algoritmit të përplasjes së robotëve në skenarë të ndryshëm. Testimi është kryer me synimin për të verifikuar korrektësinë e implementimit, sjelljen e algoritmit në raste kufitare, si dhe për të vlerësuar sinkronizimin e plotë mes vizualizimit dhe llogaritjes reale.</p>
+<h2>5.1. Testimi automatik i algoritmit</h2>
+<p>Testimi automatik është realizuar me kornizën Vitest dhe përbëhet nga dy grupe testesh. Grupi i parë, në skedarin <span class=code>robotCollisions.test.js</span>, përmban 23 teste që verifikojnë saktësinë e algoritmit. Grupi i dytë, në skedarin <span class=code>smoke.test.js</span>, përmban 5 teste që verifikojnë renderimin e komponentëve.</p>
+<p class=caption><b>Tabela 5. Rastet e testimit të algoritmit dhe rezultatet e pritura</b></p>
+<table>
+<tr><th>Rasti i testimit</th><th>Pozicionet</th><th>Shëndetet</th><th>Drejtimet</th><th>Rezultati</th></tr>
+<tr><td>Asnjë përplasje, të gjithë djathtas</td><td><span class=code>[5,4,3,2,1]</span></td><td><span class=code>[2,17,9,15,10]</span></td><td><span class=code>RRRRR</span></td><td><span class=code>[2,17,9,15,10]</span></td></tr>
+<tr><td>Asnjë përplasje, të gjithë majtas</td><td><span class=code>[1,2,3,4]</span></td><td><span class=code>[4,3,2,1]</span></td><td><span class=code>LLLL</span></td><td><span class=code>[4,3,2,1]</span></td></tr>
+<tr><td>Përplasje të zinxhirta</td><td><span class=code>[3,5,2,6]</span></td><td><span class=code>[10,10,15,12]</span></td><td><span class=code>RLRL</span></td><td><span class=code>[14]</span></td></tr>
+<tr><td>Dy përplasje të pavarura</td><td><span class=code>[1,2,3,4]</span></td><td><span class=code>[5,3,4,2]</span></td><td><span class=code>RLRL</span></td><td><span class=code>[4,3]</span></td></tr>
+<tr><td>Një robot i vetëm</td><td><span class=code>[7]</span></td><td><span class=code>[3]</span></td><td><span class=code>L</span></td><td><span class=code>[3]</span></td></tr>
+<tr><td>Fiton roboti djathtas-lëvizës</td><td><span class=code>[1,5]</span></td><td><span class=code>[5,3]</span></td><td><span class=code>RL</span></td><td><span class=code>[4]</span></td></tr>
+<tr><td>Fiton roboti majtas-lëvizës</td><td><span class=code>[1,5]</span></td><td><span class=code>[3,5]</span></td><td><span class=code>RL</span></td><td><span class=code>[4]</span></td></tr>
+<tr><td>Shëndet i barabartë</td><td><span class=code>[1,5]</span></td><td><span class=code>[4,4]</span></td><td><span class=code>RL</span></td><td><span class=code>[]</span></td></tr>
+<tr><td>Të gjithë robotët shkatërrohen</td><td><span class=code>[1,2,3,4]</span></td><td><span class=code>[2,2,6,6]</span></td><td><span class=code>RLRL</span></td><td><span class=code>[]</span></td></tr>
+<tr><td>Një robot shkatërron tre të tjerë</td><td><span class=code>[1,2,3,10]</span></td><td><span class=code>[1,1,1,10]</span></td><td><span class=code>RRRL</span></td><td><span class=code>[7]</span></td></tr>
+<tr><td>Hyrje në renditje arbitrare</td><td><span class=code>[40,10,30,20]</span></td><td><span class=code>[6,9,2,5]</span></td><td><span class=code>LRLR</span></td><td><span class=code>[8]</span></td></tr>
+</table>
+<p>Përveç këtyre rasteve, testet verifikojnë edhe vetitë strukturore të implementimit: se rezultati kthehet sipas renditjes origjinale dhe jo sipas pozicionit, se vargjet e dhëna nga thirrësi nuk modifikohen, se hyrja bosh kthen një varg bosh, se hapi i fundit i simulimit përputhet gjithmonë me rezultatin e funksionit të pastër për çdo rast testimi, se për zinxhirin me tre përplasje shëndeti i fituesit zvogëlohet saktësisht në sekuencën 9, 8, 7, se në rastin e shëndetit të barabartë të dy robotët shkatërrohen në një hap të vetëm pa u gjeneruar asnjë hap i zvogëlimit të shëndetit, se fotografitë e gjendjes janë të pavarura nga njëra-tjetra, dhe se robotët në përplasje vendosen saktësisht në pikën e mesme.</p>
+<p>Rezultati i ekzekutimit të plotë të testeve është si vijon:</p>
+<pre>✓ src/algorithms/robotCollisions.test.js (23 tests)
+✓ src/smoke.test.js (5 tests)
+
+Test Files  2 passed (2)
+     Tests  28 passed (28)</pre>
+<p>Testi më i rëndësishëm konceptualisht është ai i përputhshmërisë, i cili për secilin rast testimi krahason rezultatin e hapit të fundit të simulimit me rezultatin e funksionit të pastër. Ky test e shndërron parimin arkitekturor "algoritmi gjeneron gjendjet" nga një premtim në një garanci të verifikueshme automatikisht.</p>
+<h2>5.2. Verifikimi i ndërfaqes</h2>
+<p>Procesi i testimit vazhdon me verifikimin e funksionalitetit të ndërfaqes së aplikacionit. Ndërfaqja fillestare i mundëson përdoruesit të shënojë pozicionet, shëndetet dhe drejtimet e robotëve, ose të ngarkojë njërin nga tre shembujt e paracaktuar.</p>
+<p class=caption><b>Figura 7. Ndërfaqja e hyrjeve nga përdoruesi</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: paneli i hyrjeve me tri fushat dhe butonat e shembujve.]</i></p>
+<p>Pas shënimit të të dhënave të vlefshme, simulimi gjenerohet menjëherë dhe shfaqet gjendja fillestare, ku çdo robot paraqitet me indeksin, drejtimin, shëndetin dhe pozicionin e tij fillestar.</p>
+<p class=caption><b>Figura 8. Gjendja fillestare e simulimit me katër robotë</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: vija e botës me katër robotët në pozicionet fillestare.]</i></p>
+<p>Gjatë ekzekutimit, në momentin kur një robot majtas-lëvizës përballet me majën e stekut, gjenerohet fillimisht një kornizë ku të dy robotët afrohen drejt pikës së takimit.</p>
+<p class=caption><b>Figura 9. Momenti i afrimit të dy robotëve para përplasjes</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: hapi "approach" me dy robotët e theksuar.]</i></p>
+<p>Në hapin pasues robotët arrijnë pikën e takimit dhe shfaqet efekti vizual i përplasjes së bashku me krahasimin e shëndeteve.</p>
+<p class=caption><b>Figura 10. Momenti i përplasjes dhe efekti vizual</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: hapi "collision" me efektin e përplasjes.]</i></p>
+<h2>5.3. Gjurmimi i plotë i një ekzekutimi</h2>
+<p>Për të ilustruar sinkronizimin mes algoritmit dhe vizualizimit, në vijim paraqitet gjurmimi i plotë i ekzekutimit për hyrjen <span class=code>positions = [3, 5, 2, 6]</span>, <span class=code>healths = [10, 10, 15, 12]</span>, <span class=code>directions = "RLRL"</span>. Robotët renditen sipas pozicionit në sekuencën #3(2), #1(3), #2(5), #4(6), dhe simulimi gjeneron gjithsej 17 hapa.</p>
+<p class=caption><b>Tabela 6. Gjurmimi i plotë i ekzekutimit për shembullin e dytë</b></p>
+<table>
+<tr><th>Nr.</th><th>Lloji i hapit</th><th>Përshkrimi</th><th>Steku pas hapit</th></tr>
+<tr><td>1</td><td><span class=code>initialize</span></td><td>Ndërtohen katër robotët nga hyrja</td><td><span class=code>[]</span></td></tr>
+<tr><td>2</td><td><span class=code>sort</span></td><td>Renditja: #3(2), #1(3), #2(5), #4(6)</td><td><span class=code>[]</span></td></tr>
+<tr><td>3</td><td><span class=code>process</span></td><td>Roboti #3, pozicioni 2, lëviz djathtas</td><td><span class=code>[]</span></td></tr>
+<tr><td>4</td><td><span class=code>push</span></td><td>Roboti #3 futet në stek</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>5</td><td><span class=code>process</span></td><td>Roboti #1, pozicioni 3, lëviz djathtas</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>6</td><td><span class=code>push</span></td><td>Roboti #1 futet në stek</td><td><span class=code>[#3, #1]</span></td></tr>
+<tr><td>7</td><td><span class=code>process</span></td><td>Roboti #2, pozicioni 5, lëviz majtas</td><td><span class=code>[#3, #1]</span></td></tr>
+<tr><td>8</td><td><span class=code>approach</span></td><td>Robotët #1 dhe #2 afrohen</td><td><span class=code>[#3, #1]</span></td></tr>
+<tr><td>9</td><td><span class=code>collision</span></td><td>Përplasje: shëndeti 10 kundër 10</td><td><span class=code>[#3, #1]</span></td></tr>
+<tr><td>10</td><td><span class=code>robotDestroyed</span></td><td>Shëndet i barabartë, të dy shkatërrohen</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>11</td><td><span class=code>process</span></td><td>Roboti #4, pozicioni 6, lëviz majtas</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>12</td><td><span class=code>approach</span></td><td>Robotët #3 dhe #4 afrohen</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>13</td><td><span class=code>collision</span></td><td>Përplasje: shëndeti 15 kundër 12</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>14</td><td><span class=code>robotDestroyed</span></td><td>Roboti #4 shkatërrohet</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>15</td><td><span class=code>healthReduced</span></td><td>Roboti #3: shëndeti 15 zbret në 14</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>16</td><td><span class=code>survivor</span></td><td>Mblidhet një mbijetues</td><td><span class=code>[#3]</span></td></tr>
+<tr><td>17</td><td><span class=code>complete</span></td><td>Rezultati përfundimtar <span class=code>[14]</span></td><td><span class=code>[#3]</span></td></tr>
+</table>
+<p>Rezultati <span class=code>[14]</span> përputhet plotësisht me përgjigjen zyrtare të problemit në platformën LeetCode [1]. Vlen të theksohet se roboti mbijetues është #3, i cili në hyrje ndodhet në pozitën e tretë, ndërsa në vijë është më i majti. Ky rast e demonstron qartë rëndësinë e ruajtjes së indeksit origjinal.</p>
+<p class=caption><b>Figura 11. Rezultati përfundimtar dhe statistikat</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: paneli i rezultatit me numëruesit dhe vargun dalës.]</i></p>
+<p>Përveç panelit të simulimit, aplikacioni ofron edhe një dialog shpjegues që hapet nga shiriti i sipërm dhe përshkruan pesë hapat konceptualë të algoritmit, secilin i shoqëruar me një diagram vizual.</p>
+<p class=caption><b>Figura 12. Dialogu shpjegues i hapave të algoritmit</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: dialogu "How the Algorithm Works".]</i></p>
+<h2>5.4. Testimi i rasteve kufitare</h2>
+<p>Rasti i shëndetit të barabartë përfaqëson një skenar të veçantë ku asnjëri nga robotët nuk mbijeton. Për hyrjen <span class=code>positions = [1, 5]</span>, <span class=code>healths = [4, 4]</span>, <span class=code>directions = "RL"</span>, të dy robotët shkatërrohen njëkohësisht dhe roboti djathtas-lëvizës hiqet nga steku. Rezultati është një varg bosh, ndërsa statistikat tregojnë dy robotë gjithsej, zero mbijetues dhe dy të shkatërruar.</p>
+<p class=caption><b>Figura 13. Rasti me shëndet të barabartë ku të dy robotët shkatërrohen</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: rezultati bosz me statistikat përkatëse.]</i></p>
+<p>Rasti pa asnjë përplasje verifikohet me hyrjen ku të gjithë robotët lëvizin në të njëjtin drejtim. Për shembullin e parë të paracaktuar, me pesë robotë që lëvizin djathtas, të gjithë futen në stek njëri pas tjetrit dhe asnjë prej tyre nuk përballet me ndonjë robot majtas-lëvizës. Simulimi nuk gjeneron asnjë hap të llojit <span class=code>collision</span>, ndërsa rezultati përmban shëndetet e pandryshuara të të pesë robotëve.</p>
+<p class=caption><b>Figura 14. Rasti kur asnjë robot nuk përplaset</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: pesë robotët në stek pa asnjë përplasje.]</i></p>
+<p>Rasti i zinxhirit të përplasjeve, me hyrjen <span class=code>positions = [1, 2, 3, 10]</span>, <span class=code>healths = [1, 1, 1, 10]</span>, <span class=code>directions = "RRRL"</span>, e demonstron më së miri arsyen pse përdoret cikli i brendshëm. Roboti #4, që lëviz majtas me shëndet 10, i shkatërron njëri pas tjetrit të tre robotët në stek, duke humbur nga një pikë shëndeti në secilën përplasje dhe duke përfunduar me shëndet 7. Simulimi gjeneron saktësisht tri përplasje dhe roboti mbijetues shihet qartë duke lëvizur drejt të majtës gjatë tërë procesit.</p>
+<h2>5.5. Testimi i ndërfaqes responsive</h2>
+<p>Ndërfaqja është testuar në dy rezolucione përfaqësuese: 1440 piksela gjerësi për desktop dhe 390 piksela për pajisje mobile. Në gjerësi nën 980 piksela, rrjeti kalon nga dy kolona në një kolonë të vetme, ndërsa nën 620 piksela zvogëlohen hapësirat dhe butonat shtrihen në tërë gjerësinë e disponueshme. Numri i etiketave në bosht zvogëlohet nga gjashtë në katër kur skena është më e ngushtë se 480 piksela, ndërsa numri i korsive rritet automatikisht për të shmangur mbivendosjen.</p>
+<p class=caption><b>Figura 15. Paraqitja e ndërfaqes në pajisje mobile</b></p>
+<p class=placeholder><i>[Vend për pamjen e ekranit: aplikacioni në gjerësi 390 piksela.]</i></p>
+<h2>5.6. Metrikat e ndërtimit</h2>
+<p class=caption><b>Tabela 7. Metrikat e ndërtimit të aplikacionit</b></p>
+<table>
+<tr><th>Metrika</th><th>Vlera</th></tr>
+<tr><td>Madhësia e paketës JavaScript</td><td>175 kB (55 kB e kompresuar)</td></tr>
+<tr><td>Madhësia e paketës CSS</td><td>26 kB (5,4 kB e kompresuar)</td></tr>
+<tr><td>Numri i moduleve të transformuara</td><td>54</td></tr>
+<tr><td>Kohëzgjatja e ndërtimit</td><td>rreth 2,5 sekonda</td></tr>
+<tr><td>Numri i varësive të ekzekutimit</td><td>2</td></tr>
+<tr><td>Numri i varësive të zhvillimit</td><td>3</td></tr>
+<tr><td>Numri i testeve automatike</td><td>28</td></tr>
+</table>
+<h2>5.7. Diskutimi i rezultateve</h2>
+<p>Rezultatet e testimit tregojnë se algoritmi funksionon në mënyrë të saktë dhe të qëndrueshme në të gjitha konfigurimet e provuara. Në të njëmbëdhjetë rastet e testimit, rezultati i kthyer përputhet me atë të pritur sipas specifikimit të problemit, duke përfshirë edhe rastet kufitare si shëndeti i barabartë, mungesa e përplasjeve dhe hyrjet në renditje arbitrare.</p>
+<p>Sinkronizimi mes vizualizimit dhe llogaritjes u konfirmua nga testi i përputhshmërisë, i cili nuk gjeti asnjë devijim mes rezultatit të simulimit dhe atij të funksionit të pastër. Verifikimi i kryer në shfletues konfirmoi se të gjitha kontrollet e riprodhimit funksionojnë sipas pritjeve, se ndërfaqja nuk prodhon asnjë gabim në konsolë dhe se lëvizja para e prapa nëpër hapa nuk e prish gjendjen e simulimit.</p>
+<p>Kufizimi kryesor i identifikuar është numri maksimal prej 24 robotësh, i vendosur për arsye lexueshmërie. Gjithashtu, ruajtja e një fotografie të plotë për secilin hap e bën konsumin e memories kuadratik, gjë që do të përbënte problem vetëm për hyrje shumë më të mëdha se ato të parashikuara për përdorim edukativ.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>6. Përfundimet</h1>
+<p>Në këtë punim u realizua dizajnimi dhe implementimi i një vegle në ueb për zgjidhjen dhe vizualizimin interaktiv të problemit të përplasjes së robotëve në një hapësirë një-dimensionale, e ndërtuar mbi një arkitekturë që kombinon një modul algoritmik të pavarur me një ndërfaqe vizuale interaktive në React. Qëllimi kryesor i punës ishte të zhvillohej një algoritëm funksional që i rendit robotët sipas pozicionit, i zgjidh përplasjet me anë të një steku dhe e rindërton rezultatin sipas renditjes origjinale, duke arritur kompleksitet kohor O(n log n) dhe hapësinor O(n).</p>
+<p>Kontributi kryesor i punimit qëndron në arkitekturën ku burimi i vetëm i së vërtetës është vetë ekzekutimi i algoritmit. Ndarja e fushës <span class=code>position</span> nga fusha <span class=code>renderPosition</span> mundësoi animimin e besueshëm të lëvizjes së robotëve pa shpikur asnjë sjellje që algoritmi nuk e kryen realisht. Testi i përputhshmërisë, i cili krahason hapin e fundit të secilit simulim me rezultatin e funksionit të pastër, e shndërron këtë parim nga një premtim arkitekturor në një garanci të verifikueshme automatikisht.</p>
+<p>Rezultatet e arritura treguan se algoritmi funksionon saktësisht në të gjitha skenarët e testimit, duke përfshirë të gjitha rastet kufitare të identifikuara në fazën e analizës. Të njëzet e tetë testet automatike kalojnë me sukses, ndërsa verifikimi i kryer në shfletues konfirmoi se kontrollet e riprodhimit, vizualizimi i lëvizjes, zvogëlimi i shëndetit dhe zhdukja e robotëve të shkatërruar pasqyrohen saktë në ndërfaqe dhe janë të sinkronizuara plotësisht me llogaritjet e algoritmit.</p>
+<p>Ndarja e plotë e logjikës algoritmike nga logjika e prezantimit u dëshmua e vlefshme edhe nga këndvështrimi praktik i zhvillimit: algoritmi u implementua, u testua dhe u verifikua tërësisht para se të shkruhej qoftë edhe një komponent i vetëm i ndërfaqes.</p>
+<p>Si punë e ardhshme, arkitektura e bazuar në fotografi gjendjeje mund të përgjithësohet lehtësisht edhe për algoritme të tjera të së njëjtës familje, si "Daily Temperatures", "Next Greater Element" apo "Largest Rectangle in Histogram", duke krijuar një platformë të vetme për mësimin e algoritmeve me stek. Zgjerime të tjera të mundshme përfshijnë krahasimin paralel të zgjidhjes me forcë brutale kundrejt asaj me stek me numërues operacionesh, një modalitet kuiz ku përdoruesi parashikon rezultatin e përplasjes para se ai të zbulohet, ndarjen e një simulimi përmes një lidhjeje me parametra në URL, si dhe përkthimin e ndërfaqes në gjuhën shqipe.</p>
+<p>Në përfundim, punimi arrin objektivat e tij, duke ofruar një zgjidhje funksionale, të vizualizuar dhe të analizuar në mënyrë të plotë për problemin e përplasjes së robotëve. Kombinimi i teorisë së algoritmeve me vizualizimin praktik krijon një mjet të vlefshëm për studim dhe demonstrim, duke treguar qartë mënyrën se si struktura e të dhënave stek e zgjidh një problem të ndërveprimeve lokale në një kalim të vetëm.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>7. Conclusions</h1>
+<p>In this thesis, the design and implementation of a web-based tool for solving and interactively visualising the problem of robot collisions in a one-dimensional space was completed. The system is built on an architecture that combines an independent algorithmic module with an interactive visual interface developed in React. The primary aim of the work was to develop a functional algorithm that sorts robots by position, resolves collisions using a stack, and reconstructs the result according to the original input order, achieving O(n log n) time complexity and O(n) space complexity.</p>
+<p>The main contribution of this thesis lies in an architecture where the single source of truth is the execution of the algorithm itself. Separating the <span class=code>position</span> field from the <span class=code>renderPosition</span> field made it possible to animate robot movement faithfully without inventing any behaviour that the algorithm does not actually perform. The consistency test, which compares the final step of each simulation with the result of the pure function, turns this architectural principle from a promise into an automatically verifiable guarantee.</p>
+<p>The obtained results demonstrated that the algorithm performs correctly across all tested scenarios, including every edge case identified during the analysis phase. All twenty-eight automated tests pass successfully, while browser-based verification confirmed that the playback controls, movement visualisation, health reduction, and removal of destroyed robots are accurately represented in the interface and are fully synchronised with the algorithm's computations.</p>
+<p>The complete separation of algorithmic logic from presentation logic also proved valuable from a practical development standpoint: the algorithm was implemented, tested, and fully verified before a single interface component was written.</p>
+<p>As future work, the snapshot-based architecture can easily be generalised to other algorithms of the same family, such as "Daily Temperatures", "Next Greater Element", or "Largest Rectangle in Histogram", creating a unified platform for teaching stack-based algorithms. Other possible extensions include a side-by-side comparison of the brute-force O(n²) solution against the stack-based one with operation counters, a quiz mode in which the user predicts the outcome of a collision before it is revealed, sharing a simulation through a parameterised URL, and translating the interface into Albanian.</p>
+<p>In conclusion, the thesis successfully meets its objectives by providing a functional, visualised, and thoroughly analysed solution to the robot collision problem. The combination of algorithmic theory with practical visualisation produces a valuable tool for study and demonstration, clearly illustrating how the stack data structure resolves a problem of local interactions in a single pass.</p>
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+<h1>Referencat</h1>
+<table>
+<tr><td>[1]</td><td>LeetCode, «Robot Collisions,» [Në linjë]. Available: https://leetcode.com/problems/robot-collisions/.</td></tr>
+<tr><td>[2]</td><td>S. Chawla dhe S. Jindal, «Algorithm Visualization: Bridging the Gap between Theory and Practice,» International Journal for Research in Applied Science &amp; Engineering Technology (IJRASET).</td></tr>
+<tr><td>[3]</td><td>C. D. Hundhausen, S. A. Douglas dhe J. T. Stasko, «A Meta-Study of Algorithm Visualization Effectiveness,» Journal of Visual Languages and Computing, vëll. i 13, nr. 3, pp. 259-290, 2002.</td></tr>
+<tr><td>[4]</td><td>G. E. Team, «Introduction to Algorithms,» [Në linjë]. Available: https://www.geeksforgeeks.org/dsa/introduction-to-algorithms/.</td></tr>
+<tr><td>[5]</td><td>Programiz, «Asymptotic Notations,» [Në linjë]. Available: https://www.programiz.com/dsa/asymptotic-notations.</td></tr>
+<tr><td>[6]</td><td>«Big O Notation Tutorial — A Guide to Big O Analysis,» [Në linjë]. Available: https://www.geeksforgeeks.org/dsa/analysis-algorithms-big-o-analysis/.</td></tr>
+<tr><td>[7]</td><td>«Algorithm Complexity Analysis,» Baeldung, [Në linjë]. Available: https://www.baeldung.com/cs/algorithm-complexity-analysis.</td></tr>
+<tr><td>[8]</td><td>G. E. Team, «Stack Data Structure,» [Në linjë]. Available: https://www.geeksforgeeks.org/dsa/stack-data-structure/.</td></tr>
+<tr><td>[9]</td><td>Meta Open Source, «React Documentation,» [Në linjë]. Available: https://react.dev/.</td></tr>
+<tr><td>[10]</td><td>Vite, «Next Generation Frontend Tooling,» [Në linjë]. Available: https://vite.dev/.</td></tr>
+<tr><td>[11]</td><td>Vitest, «A Vite-native testing framework,» [Në linjë]. Available: https://vitest.dev/.</td></tr>
+<tr><td>[12]</td><td>Mozilla, «Using CSS custom properties,» MDN Web Docs, [Në linjë]. Available: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties.</td></tr>
+<tr><td>[13]</td><td>T. H. Cormen, C. E. Leiserson, R. L. Rivest dhe C. Stein, Introduction to Algorithms, botimi i katërt, MIT Press, 2022.</td></tr>
+<tr><td>[14]</td><td>R. Sedgewick dhe K. Wayne, Algorithms, botimi i katërt, Addison-Wesley, 2011.</td></tr>
+<tr><td>[15]</td><td>World Wide Web Consortium, «Web Content Accessibility Guidelines (WCAG) 2.1,» [Në linjë]. Available: https://www.w3.org/TR/WCAG21/.</td></tr>
+</table>
+</body>
+</html>

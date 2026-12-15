@@ -1,0 +1,206 @@
+.visualizer {
+  display: flex;
+  flex-direction: column;
+}
+
+.visualizer__empty {
+  margin: auto 0;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+.visualizer__stage {
+  --line-offset: 58px;
+  --robot-gap: 30px;
+  --lane-height: 92px;
+  --lane-count: 1;
+
+  position: relative;
+  width: 100%;
+  min-height: calc(var(--line-offset) + var(--robot-gap) + var(--lane-count) * var(--lane-height) + 16px);
+  /* Fills the leftover height when the card is stretched by the grid row;
+     robots stand on the line at the bottom. */
+  flex: 1 1 auto;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(90% 70% at 50% 100%, rgba(96, 165, 250, 0.08), transparent 70%),
+    var(--surface-sunken);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: min-height var(--transition-base);
+}
+
+.visualizer__line {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: var(--line-offset);
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-strong) 6%,
+    var(--border-strong) 94%,
+    transparent
+  );
+}
+
+.visualizer__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--line-offset) - 34px);
+  height: 34px;
+}
+
+.visualizer__tick {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.visualizer__tick-mark {
+  width: 1px;
+  height: 8px;
+  background: var(--border-strong);
+}
+
+.visualizer__tick-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.visualizer__burst {
+  position: absolute;
+  bottom: calc(var(--line-offset) + 6px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 4;
+  pointer-events: none;
+  font-size: 1.9rem;
+  animation: burst-pop 0.5s ease-out;
+}
+
+.visualizer__burst-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--warning);
+  text-shadow: 0 0 12px var(--warning-soft);
+}
+
+@keyframes burst-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visualizer__burst {
+    animation: none;
+  }
+}
+
+.visualizer__caption {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.visualizer__caption--approach,
+.visualizer__caption--collision {
+  border-left-color: var(--warning);
+}
+
+.visualizer__caption--robotDestroyed,
+.visualizer__caption--healthReduced {
+  border-left-color: var(--danger);
+}
+
+.visualizer__caption--exit,
+.visualizer__caption--survivor,
+.visualizer__caption--complete {
+  border-left-color: var(--success);
+}
+
+.visualizer__meet {
+  position: absolute;
+  bottom: calc(var(--line-offset) - 6px);
+  top: 12px;
+  width: 0;
+  border-left: 2px dashed var(--warning-border);
+  pointer-events: none;
+  z-index: 1;
+  animation: meet-fade 0.4s ease-out;
+}
+
+.visualizer__meet-label {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.visualizer__side {
+  position: absolute;
+  bottom: calc(var(--line-offset) + 6px);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.visualizer__side--left {
+  left: 8px;
+}
+
+.visualizer__side--right {
+  right: 8px;
+}
+
+@keyframes meet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

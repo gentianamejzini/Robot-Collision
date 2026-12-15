@@ -1,0 +1,238 @@
+.robot {
+  --lane: 0;
+  --nudge: 0px;
+
+  position: absolute;
+  bottom: calc(var(--line-offset) + var(--robot-gap) + var(--lane) * var(--lane-height));
+  width: 78px;
+  margin-left: -39px;
+  transform: translateX(var(--nudge));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-soft);
+  transition:
+    left var(--transition-move),
+    bottom var(--transition-base),
+    transform var(--transition-move),
+    opacity var(--transition-base),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+/* Stem connecting the card down to the world line. */
+.robot::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: calc(var(--robot-gap) + var(--lane) * var(--lane-height));
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, var(--border-strong), transparent);
+  pointer-events: none;
+}
+
+.robot__tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.robot__arrow {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.robot--right .robot__arrow {
+  color: var(--dir-right);
+}
+
+.robot--left .robot__arrow {
+  color: var(--dir-left);
+}
+
+.robot__body {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.robot__health {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.robot__heart {
+  color: var(--danger);
+  font-size: 0.7rem;
+}
+
+.robot__health--changed {
+  animation: health-flash 0.9s ease-out;
+}
+
+.robot__position {
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+/* Direction accents */
+.robot--right {
+  border-color: color-mix(in srgb, var(--dir-right) 45%, var(--border-strong));
+}
+
+.robot--left {
+  border-color: color-mix(in srgb, var(--dir-left) 45%, var(--border-strong));
+}
+
+/* Algorithm states */
+.robot--current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.robot--stacked {
+  background: linear-gradient(180deg, var(--stack-soft), var(--surface-raised));
+  border-color: var(--stack-border);
+}
+
+.robot--colliding {
+  border-color: var(--warning);
+  box-shadow: 0 0 0 3px var(--warning-soft);
+  animation: collision-shake 0.45s ease-in-out;
+  z-index: 3;
+}
+
+.robot--survivor {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.robot--destroyed {
+  opacity: 0.32;
+  filter: grayscale(0.85);
+  border-style: dashed;
+  border-color: var(--border);
+  box-shadow: none;
+  animation: robot-destroyed 0.6s ease-out;
+}
+
+.robot--destroyed .robot__health-value {
+  text-decoration: line-through;
+}
+
+@keyframes collision-shake {
+  0%,
+  100% {
+    transform: translateX(var(--nudge));
+  }
+  25% {
+    transform: translateX(calc(var(--nudge) - 4px)) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(calc(var(--nudge) + 4px)) rotate(4deg);
+  }
+}
+
+@keyframes health-flash {
+  0% {
+    background: var(--warning);
+    color: var(--accent-contrast);
+    transform: scale(1.35);
+  }
+  100% {
+    background: var(--surface-sunken);
+    transform: scale(1);
+  }
+}
+
+@keyframes robot-destroyed {
+  0% {
+    opacity: 1;
+    transform: translateX(var(--nudge)) scale(1.1);
+  }
+  40% {
+    opacity: 0.8;
+    transform: translateX(var(--nudge)) scale(0.82) rotate(8deg);
+  }
+  100% {
+    opacity: 0.32;
+    transform: translateX(var(--nudge)) scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot,
+  .robot--colliding,
+  .robot--destroyed,
+  .robot__health--changed {
+    animation: none;
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Survivors driving away after the last collision. */
+.robot--leaving {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.robot--leaving::before {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--success);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: trail-pulse 1s ease-in-out infinite;
+}
+
+.robot--leaving.robot--right::before {
+  content: '›››';
+  left: 100%;
+  margin-left: 4px;
+}
+
+.robot--leaving.robot--left::before {
+  content: '‹‹‹';
+  right: 100%;
+  margin-right: 4px;
+}
+
+@keyframes trail-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot--leaving::before {
+    animation: none;
+  }
+}

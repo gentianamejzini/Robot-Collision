@@ -1,0 +1,119 @@
+.collision-log {
+  display: flex;
+  flex-direction: column;
+}
+
+.collision-log__empty,
+.collision-log__footer {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.collision-log__footer {
+  margin-top: var(--space-3);
+}
+
+.collision-log__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.collision-log__stats strong {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.collision-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.collision-log__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.collision-log__item:hover {
+  border-color: var(--accent-border);
+}
+
+.collision-log__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.collision-log__item--active {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.collision-log__number {
+  grid-row: span 2;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--warning);
+}
+
+.collision-log__duel {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.collision-log__hp {
+  font-family: var(--font-mono);
+  color: var(--danger);
+}
+
+.collision-log__sign {
+  display: inline-block;
+  margin: 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.collision-log__outcome {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.collision-log__now {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--warning);
+  color: var(--accent-contrast);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
