@@ -68,6 +68,13 @@ export default function CollisionLog({ steps, stepIndex, onSeek }) {
           moving → on the left meets a robot moving ← on the right.
         </p>
       ) : (
+        <p className="collision-log__note">
+          Collisions are numbered in the order the algorithm resolves them. <em>t</em> is the moment the crash
+          really happens, so the order in time can be different.
+        </p>
+      )}
+
+      {visible.length > 0 && (
         <ol className="collision-log__list">
           {visible.map((collision) => {
             const isActive = collision.number === activeNumber;
@@ -104,6 +111,9 @@ export default function CollisionLog({ steps, stepIndex, onSeek }) {
                         ? '💀 both destroyed'
                         : `🏆 Robot ${name(collision.winner)} wins, ♥ ${collision.winnerHealthAfter} left`}
                   </span>
+                  <span className="collision-log__where">
+                    meet at x = {formatNumber(collision.point)} · t = {formatNumber(collision.time)}
+                  </span>
                   {isActive && <span className="collision-log__now">now</span>}
                 </button>
               </li>
@@ -120,4 +130,9 @@ export default function CollisionLog({ steps, stepIndex, onSeek }) {
       )}
     </section>
   );
+}
+
+function formatNumber(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '?';
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }

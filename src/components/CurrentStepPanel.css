@@ -64,8 +64,8 @@
 
 .versus-card--dead {
   border-color: var(--border);
+  border-style: dashed;
   background: var(--surface-sunken);
-  opacity: 0.75;
 }
 
 .versus-card__name {
@@ -172,8 +172,9 @@
 }
 
 .duel__robot--lost {
-  opacity: 0.55;
   border-style: dashed;
+  border-color: var(--danger-border);
+  background: var(--surface-sunken);
 }
 
 .duel__name {

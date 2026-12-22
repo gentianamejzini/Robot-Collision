@@ -321,3 +321,50 @@ describe('collision details', () => {
     expect(steps.some((step) => step.type === STEP_TYPES.EXIT)).toBe(false);
   });
 });
+
+describe('meeting points (test report D1)', () => {
+  it('robots that start at a and b meet at (a + b) / 2, even after earlier collisions', () => {
+    // Robot #3 (L, health 9) first beats robot #2 at x = 4, then meets robot #1.
+    const { steps } = generateSimulationSteps([1, 3, 5], [1, 1, 9], 'RRL');
+    const collisions = listCollisions(steps);
+
+    expect(collisions).toHaveLength(2);
+    expect(collisions[0].point).toBe(4);
+    expect(collisions[0].time).toBe(1);
+    expect(collisions[1].point).toBe(3); // was 2.5
+    expect(collisions[1].time).toBe(2);
+  });
+
+  it('holds for every collision of 300 random inputs, in both scan directions', () => {
+    let seed = 11;
+    const random = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+
+    for (let run = 0; run < 300; run += 1) {
+      const count = 2 + Math.floor(random() * 9);
+      const pool = Array.from({ length: 40 }, (_, i) => i + 1);
+      const positions = [];
+      for (let i = 0; i < count; i += 1) positions.push(pool.splice(Math.floor(random() * pool.length), 1)[0]);
+      const healths = positions.map(() => 1 + Math.floor(random() * 5));
+      const directions = positions.map(() => (random() < 0.5 ? 'L' : 'R')).join('');
+
+      for (const scan of ['ltr', 'rtl']) {
+        const { steps } = generateSimulationSteps(positions, healths, directions, scan);
+        for (const collision of listCollisions(steps)) {
+          const a = positions[collision.waitingRobot];
+          const b = positions[collision.movingRobot];
+          expect(collision.point).toBe((a + b) / 2);
+          expect(collision.time).toBe(Math.abs(b - a) / 2);
+
+          // On the impact frame both robots are drawn exactly at that point.
+          const impact = steps[collision.stepIndex];
+          for (const id of [collision.waitingRobot, collision.movingRobot]) {
+            expect(impact.robots.find((robot) => robot.id === id).renderPosition).toBe(collision.point);
+          }
+        }
+      }
+    }
+  });
+});

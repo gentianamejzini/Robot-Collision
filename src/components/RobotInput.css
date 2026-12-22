@@ -269,3 +269,9 @@
 .random-grid .field {
   justify-content: flex-end;
 }
+
+/* The live region is always rendered so screen readers announce new errors;
+   while empty it must not add a gap to the form. */
+.input-panel__alerts:empty {
+  margin-top: calc(var(--space-4) * -1);
+}

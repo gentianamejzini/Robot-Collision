@@ -26,7 +26,7 @@
 
 .stack-view__hint {
   font-size: 0.7rem;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .stack-view__items {

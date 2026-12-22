@@ -177,9 +177,20 @@ fields, so they are validated and can be edited like typed input.
 
 - Positions and healths accept `5, 4, 3`, `[5,4,3]` or `5 4 3`.
 - Directions accept `RRLL` or `R,R,L,L`, in any case.
-- Positions must be unique integers, healths must be positive integers, and all three inputs must
-  describe the same number of robots.
-- Up to 24 robots, so the simulation stays readable.
+- Positions and healths must be plain decimal whole numbers from 1 to 1 000 000 000, the same
+  limits as the LeetCode problem. Notations such as `0x10`, `1e1`, `0b11` or `1.0` are rejected, so
+  no value is ever changed silently. Positions must be unique, and all three inputs must describe
+  the same number of robots.
+- Up to 24 robots, so the simulation stays readable (LeetCode allows up to 100 000).
+- A file is only reported as loaded when all three fields are present with one entry per robot. In a
+  `.txt` file with labels (`healths: 5, 6`) the lines may come in any order; CSV cells may be quoted.
+
+### Collisions in the visualisation
+
+All robots start at the same moment with the same speed, so two robots that start at `a` and `b`
+always meet at `x = (a + b) / 2`, at time `t = |b - a| / 2`, whatever happened to them before. The
+"What Happened" panel shows `x` and `t` for every collision. Collisions are numbered in the order the
+algorithm resolves them, which can differ from the order in time.
 
 ## Tests
 

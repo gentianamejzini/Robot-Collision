@@ -78,3 +78,57 @@ describe('direction toggles', () => {
     expect(setAllDirections('', 2, 'left')).toBe('LL');
   });
 });
+
+describe('file import fixes (test report D2-D4)', () => {
+  it('D2: respects labels when the lines come in another order', () => {
+    const parsed = parseRobotFile('healths: 5, 6\npositions: 1, 9\ndirections: RL', 'robots.txt');
+    expect(parsed.ok).toBe(true);
+    expect(parsed.values).toEqual({ positions: '1, 9', healths: '5, 6', directions: 'RL' });
+  });
+
+  it('D2: rejects mixed, unknown, repeated or missing labels', () => {
+    expect(parseRobotFile('healths: 5, 6\n1, 9\nRL', 'a.txt').ok).toBe(false);
+    expect(parseRobotFile('speed: 5, 6\npositions: 1, 9\ndirections: RL', 'a.txt').ok).toBe(false);
+    expect(parseRobotFile('positions: 1\npositions: 2\ndirections: R', 'a.txt').ok).toBe(false);
+    expect(parseRobotFile('positions: 1, 9\ndirections: RL', 'a.txt').ok).toBe(false);
+  });
+
+  it('D3: reads CSV files with quoted cells', () => {
+    const parsed = parseRobotFile('"position","health","direction"\n"1","5","R"\n"4","3","L"\n', 'robots.csv');
+    expect(parsed.ok).toBe(true);
+    expect(parsed.values).toEqual({ positions: '1, 4', healths: '5, 3', directions: 'RL' });
+
+    const semicolons = parseRobotFile('position;health;direction\n"1";"5";"R"\n', 'robots.csv');
+    expect(semicolons.values).toEqual({ positions: '1', healths: '5', directions: 'R' });
+  });
+
+  it('D4: reports incomplete JSON instead of "loaded"', () => {
+    const list = parseRobotFile('[1,2,3]', 'robots.json');
+    expect(list.ok).toBe(false);
+    expect(list.error).toContain('not an object');
+
+    expect(parseRobotFile('{"positions": [1, 2]}', 'robots.json').ok).toBe(false);
+    expect(parseRobotFile('[{"position": 1, "health": 2}]', 'robots.json').ok).toBe(false);
+    expect(parseRobotFile('{"positions": [1, 2], "healths": [3], "directions": "RL"}', 'robots.json').ok).toBe(false);
+  });
+});
+
+describe('number validation fixes (test report D9-D10)', () => {
+  const run = (positions, healths = '1', directions = 'R') => validateInput({ positions, healths, directions });
+
+  it('D9: rejects hexadecimal, binary, exponent and decimal notations', () => {
+    for (const token of ['0x10', '1e1', '0b11', '1.0', '0o7']) {
+      expect(run(token).ok).toBe(false);
+      expect(run('1', token).ok).toBe(false);
+    }
+    expect(run('16').ok).toBe(true);
+  });
+
+  it('D10: rejects integers that would be changed, and keeps the LeetCode limits', () => {
+    expect(run('5', '9007199254740993').ok).toBe(false);
+    expect(run('1000000000', '1000000000').ok).toBe(true);
+    expect(run('1000000001').ok).toBe(false);
+    expect(run('0').ok).toBe(false);
+    expect(run('-3').ok).toBe(false);
+  });
+});

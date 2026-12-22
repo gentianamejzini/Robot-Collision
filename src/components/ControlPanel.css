@@ -105,3 +105,10 @@
     justify-content: space-between;
   }
 }
+
+/* The hover rule above is more specific than --active; without this the
+   active option turns light text on a light background while hovered. */
+.segmented__option--active,
+.segmented__option--active:hover {
+  color: var(--accent-contrast);
+}

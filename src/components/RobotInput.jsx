@@ -14,6 +14,7 @@ import {
   serializeRobots,
   setAllDirections,
   setDirectionAt,
+  validateInput,
 } from '../utils/helpers.js';
 import './RobotInput.css';
 
@@ -22,13 +23,13 @@ const FIELDS = [
     key: 'positions',
     label: 'Positions',
     placeholder: '5, 4, 3, 2, 1',
-    hint: 'Unique integers. Any order.',
+    hint: 'Unique whole numbers from 1 to 10⁹, in any order.',
   },
   {
     key: 'healths',
     label: 'Healths',
     placeholder: '2, 17, 9, 15, 10',
-    hint: 'Positive integers.',
+    hint: 'Whole numbers from 1 to 10⁹.',
   },
   {
     key: 'directions',
@@ -154,16 +155,19 @@ export default function RobotInput({
           </span>
         </div>
 
-        {errors.length > 0 && (
-          <ul className="input-panel__errors" role="alert">
-            {errors.map((error) => (
-              <li key={error} className="input-panel__error">
-                <span aria-hidden="true">⚠</span>
-                {error}
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* role="alert" sits on a wrapper: a <ul> with that role is no longer a list. */}
+        <div className="input-panel__alerts" role="alert" aria-live="assertive">
+          {errors.length > 0 && (
+            <ul className="input-panel__errors">
+              {errors.map((error) => (
+                <li key={error} className="input-panel__error">
+                  <span aria-hidden="true">⚠</span>
+                  {error}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         <button type="submit" className="button button--primary button--block" disabled={!isValid}>
           Run Algorithm
@@ -213,10 +217,15 @@ function FileSource({ parsed, onReplace }) {
 
       if (result.ok) {
         onReplace(result.values);
-        setStatus({
-          ok: true,
-          text: `Loaded ${result.count} robot${result.count === 1 ? '' : 's'} from ${file.name} (${result.format}).`,
-        });
+        const robots = `${result.count} robot${result.count === 1 ? '' : 's'}`;
+        setStatus(
+          validateInput(result.values).ok
+            ? { ok: true, text: `Loaded ${robots} from ${file.name} (${result.format}).` }
+            : {
+                ok: false,
+                text: `Read ${robots} from ${file.name} (${result.format}), but some values are not valid. See the errors below.`,
+              },
+        );
       } else {
         setStatus({ ok: false, text: `${file.name}: ${result.error}` });
       }

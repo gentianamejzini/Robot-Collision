@@ -330,8 +330,13 @@ export function generateSimulationSteps(positions, healths, directions, scanDire
         waiting.health === current.health ? 'both' : waiting.health > current.health ? 'waiting' : 'mover';
       const winner = outcome === 'both' ? null : outcome === 'waiting' ? waiting : current;
 
-      // Move both robots toward the point where they meet, then land on it.
-      const midpoint = (waiting.renderPosition + current.renderPosition) / 2;
+      // All robots start at the same moment with the same speed, so two robots
+      // that start at a and b always meet at (a + b) / 2, at time |b - a| / 2,
+      // no matter what happened to either of them before. The point must come
+      // from the starting positions, not from where an earlier collision left
+      // the winner on screen.
+      const midpoint = (waiting.position + current.position) / 2;
+      const time = Math.abs(current.position - waiting.position) / 2;
       const collision = {
         number: collisionCount,
         waitingRobot: waiting.id,
@@ -341,6 +346,7 @@ export function generateSimulationSteps(positions, healths, directions, scanDire
         winner: winner ? winner.id : null,
         winnerHealthAfter: winner ? winner.health - 1 : null,
         point: midpoint,
+        time,
       };
 
       const waitingStart = waiting.renderPosition;
@@ -356,7 +362,7 @@ export function generateSimulationSteps(positions, healths, directions, scanDire
         detail: [
           describe(waiting),
           describe(current),
-          `Same speed, so they meet halfway between them, at x = ${formatPoint(midpoint)}.`,
+          `They started at x = ${waiting.position} and x = ${current.position} at the same moment and with the same speed, so they meet halfway: x = (${waiting.position} + ${current.position}) / 2 = ${formatPoint(midpoint)}, at time t = ${formatPoint(time)}.`,
         ],
         currentRobot: current.id,
         collisionPair: pair,

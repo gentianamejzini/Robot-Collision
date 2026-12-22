@@ -12,7 +12,7 @@
   /* Text */
   --text: #e8eefc;
   --text-muted: #9aabc8;
-  --text-faint: #6b7c9c;
+  --text-faint: #8b9cbc; /* >= 4.5:1 on every surface (WCAG AA) */
 
   /* Accents */
   --accent: #60a5fa;

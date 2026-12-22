@@ -15,19 +15,16 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface-sunken);
-  opacity: 0.6;
   transition:
-    opacity var(--transition-base),
     border-color var(--transition-base),
     background var(--transition-base);
 }
 
 .phase-tracker__item--done {
-  opacity: 0.85;
+  border-color: var(--success-border);
 }
 
 .phase-tracker__item--current {
-  opacity: 1;
   border-color: var(--accent);
   background: var(--accent-soft);
 }
@@ -71,7 +68,7 @@
 .phase-tracker__hint {
   font-size: 0.68rem;
   line-height: 1.3;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 @media (max-width: 720px) {
